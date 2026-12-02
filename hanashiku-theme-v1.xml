@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html b:version='2'
       class='v2'
+      lang='id'
       expr:dir='data:blog.languageDirection'
       xmlns='http://www.w3.org/1999/xhtml'
       xmlns:b='http://www.google.com/2005/gml/b'
@@ -11,25 +12,23 @@
   <meta content='width=device-width, initial-scale=1' name='viewport'/>
   <meta content='text/html; charset=UTF-8' http-equiv='Content-Type'/>
   <meta content='IE=edge' http-equiv='X-UA-Compatible'/>
+  <meta content='#f7f7f5' media='(prefers-color-scheme: light)' name='theme-color'/>
+  <meta content='#111315' media='(prefers-color-scheme: dark)' name='theme-color'/>
+  <meta content='Hanashiku' name='author'/>
   <b:include data='blog' name='all-head-content'/>
   <title><data:blog.pageTitle/></title>
-  <meta expr:content='data:blog.metaDescription' name='description'/>
-  <meta content='Hanashiku' name='author'/>
-  <meta content='website' property='og:type'/>
-  <meta expr:content='data:blog.title' property='og:site_name'/>
-  <meta expr:content='data:blog.pageTitle' property='og:title'/>
-  <meta expr:content='data:blog.url' property='og:url'/>
-  <meta expr:content='data:blog.metaDescription' property='og:description'/>
-  <meta content='summary_large_image' name='twitter:card'/>
-  <meta expr:content='data:blog.pageTitle' name='twitter:title'/>
-  <meta expr:content='data:blog.metaDescription' name='twitter:description'/>
+  <script type='text/javascript'>
+  //<![CDATA[
+  (function(){try{var t=localStorage.getItem('hanashiku-theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){t='dark';}if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();
+  //]]>
+  </script>
   <link href='https://fonts.googleapis.com' rel='preconnect'/>
   <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
-  <link href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700;800&amp;display=swap' rel='stylesheet'/>
+  <link href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400&amp;display=swap' rel='stylesheet'/>
 
   <b:skin><![CDATA[
 /* ==========================================================
-   HANASHIKU THEME v1.0 — Modern Newspaper / Personal Lifestyle
+   HANASHIKU THEME v1.1 — Modern Newspaper / Personal Lifestyle
    ========================================================== */
 :root {
   color-scheme: light;
@@ -221,6 +220,70 @@ button { cursor: pointer; }
   .footer-bottom { display: block; }
   .post-body { font-size: 16px; }
 }
+  
+/* ==========================================================
+   v1.1 — perbaikan & tambahan
+   ========================================================== */
+.site-header { -webkit-backdrop-filter: blur(14px); }
+.icon { width: 18px; height: 18px; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon-sun, .menu-toggle .icon-close { display: none; }
+html[data-theme='dark'] .icon-sun { display: block; }
+html[data-theme='dark'] .icon-moon { display: none; }
+.menu-toggle[aria-expanded='true'] .icon-close { display: block; }
+.menu-toggle[aria-expanded='true'] .icon-menu { display: none; }
+.back-to-top { display: grid; place-items: center; }
+.search-form button { display: grid; place-items: center; }
+.header-search { width: 190px; }
+.header-search input { padding: 9px 12px; font-size: 14px; }
+.mobile-search { grid-column: 1 / -1; margin-bottom: 8px; }
+.primary-nav a.is-active, .mobile-nav a.is-active { color: var(--accent); }
+.primary-nav a.is-active { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.search-form input:focus-visible { outline: 0; }
+.search-form:focus-within { border-color: var(--accent); }
+#main-content:focus { outline: 0; }
+@media (max-width: 980px) { .header-search { display: none; } }
+@media (min-width: 761px) { .mobile-nav, .mobile-nav.is-open { display: none; } }
+
+.blog-pager .pager-older { margin-left: auto; }
+.status-msg-wrap a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+.post-body iframe, .post-body video, .post-body embed { max-width: 100%; }
+.post-body ul, .post-body ol { margin: 0 0 1.35em; padding-left: 1.4em; }
+.post-body pre { padding: 14px 16px; background: var(--surface-2); border-radius: 4px; font-size: 14px; line-height: 1.6; }
+.post-body code { font-size: .92em; }
+.post-body figure { margin: 24px 0; }
+.post-body figcaption, .post-body .tr-caption { color: var(--muted); font-size: 13px; text-align: center; }
+
+.related-block[hidden] { display: none; }
+.related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 18px; margin-top: 16px; }
+.related-item { display: block; }
+.related-item .thumb { display: block; overflow: hidden; aspect-ratio: 16/10; background: var(--surface-2); }
+.related-item img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.related-item .title { display: block; margin-top: 8px; font: 700 16px/1.3 var(--font-display); letter-spacing: -.01em; }
+@media (max-width: 480px) { .related-grid { grid-template-columns: 1fr; } }
+
+.comments-wrap { margin-top: 35px; }
+.comments-wrap .comments { margin-top: 0; }
+.comments-wrap h3, .comments-wrap h4 { margin: 0 0 16px; padding-bottom: 10px; border-bottom: 2px solid var(--text); font: 700 22px var(--font-display); }
+.comments-wrap ol, .comments-wrap ul, .comments-wrap dl, .comments-wrap dd { margin: 0; padding: 0; list-style: none; }
+.comments-wrap iframe { width: 100%; max-width: 100%; border: 0; }
+.comments-wrap .avatar-image-container { float: left; width: 36px; height: 36px; margin-right: 12px; overflow: hidden; border-radius: 50%; background: var(--surface-2); }
+.comments-wrap .avatar-image-container img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.comments-wrap .comment-block { margin-left: 48px; }
+.comments-wrap .comment { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.comments-wrap .user { font-weight: 700; font-style: normal; }
+.comments-wrap .datetime, .comments-wrap .comment-actions { color: var(--muted); font-size: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+@media print {
+  .site-header, .sidebar, .site-footer, .back-to-top, .reading-progress, .share-row, .related-block, .comments-wrap, .blog-pager, .skip-link { display: none !important; }
+  .content-shell { display: block; padding: 0; }
+  body { background: #fff; color: #000; }
+}
   ]]></b:skin>
 </head>
 
@@ -230,7 +293,7 @@ button { cursor: pointer; }
 
   <header class='site-header'>
     <div class='container header-main'>
-      <a class='brand' expr:href='data:blog.homepageUrl' aria-label='Hanashiku homepage'>HANASHIKU<span class='brand-dot'>.</span></a>
+      <a class='brand' expr:href='data:blog.homepageUrl'>HANASHIKU<span class='brand-dot'>.</span></a>
       <nav aria-label='Navigasi utama' class='primary-nav'>
         <a expr:href='data:blog.homepageUrl'>Home</a>
         <a href='/search/label/Lifestyle'>Lifestyle</a>
@@ -240,41 +303,62 @@ button { cursor: pointer; }
       </nav>
       <div class='header-actions'>
         <form action='/search' class='search-form header-search' method='get' role='search'>
-          <input aria-label='Cari artikel' name='q' placeholder='Cari...' type='text'/>
-          <button aria-label='Cari' type='submit'>⌕</button>
+          <input aria-label='Cari artikel' name='q' placeholder='Cari...' type='search'/>
+          <button aria-label='Cari' type='submit'><svg aria-hidden='true' class='icon ' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.5-3.5'/></svg></button>
         </form>
-        <button aria-label='Ganti tema' class='icon-button' id='theme-toggle' type='button'>☾</button>
-        <button aria-expanded='false' aria-label='Buka menu' class='menu-toggle' id='menu-toggle' type='button'>☰</button>
+        <button aria-label='Ganti tema' class='icon-button' id='theme-toggle' type='button'><svg aria-hidden='true' class='icon icon-moon' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/></svg><svg aria-hidden='true' class='icon icon-sun' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/></svg></button>
+        <button aria-controls='mobile-nav' aria-expanded='false' aria-label='Buka menu' class='menu-toggle' id='menu-toggle' type='button'><svg aria-hidden='true' class='icon icon-menu' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M4 7h16M4 12h16M4 17h16'/></svg><svg aria-hidden='true' class='icon icon-close' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M6 6l12 12M18 6L6 18'/></svg></button>
       </div>
     </div>
     <div class='container mobile-nav' id='mobile-nav'>
+      <form action='/search' class='search-form mobile-search' method='get' role='search'>
+        <input aria-label='Cari artikel' name='q' placeholder='Cari artikel...' type='search'/>
+        <button aria-label='Cari' type='submit'><svg aria-hidden='true' class='icon ' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.5-3.5'/></svg></button>
+      </form>
       <a expr:href='data:blog.homepageUrl'>Home</a>
       <a href='/search/label/Lifestyle'>Lifestyle</a>
       <a href='/search/label/Stories'>Stories</a>
       <a href='/search/label/Ideas'>Ideas</a>
       <a href='/search/label/Culture'>Culture</a>
-      <a href='/search/label/Inspiration'>Inspiration</a>
     </div>
     <div class='top-rule'><span></span></div>
   </header>
 
-  <b:if cond='data:blog.pageType == "index"'>
+  <b:if cond='data:blog.pageType == "index" or data:blog.pageType == "archive"'>
     <section class='site-intro'>
       <div class='container'>
-        <div class='eyebrow'>Stories · Ideas · Perspectives</div>
-        <h1>Ruang untuk cerita dan perspektif.</h1>
-        <p>Menjelajahi kehidupan, gagasan, budaya, dan hal-hal sederhana yang membuat kita melihat dunia dari sudut pandang berbeda.</p>
+        <b:if cond='data:blog.searchLabel'>
+          <div class='eyebrow'>Topik</div>
+          <h1><data:blog.searchLabel/></h1>
+          <p>Kumpulan tulisan dengan topik ini.</p>
+        <b:elseif cond='data:blog.searchQuery'/>
+          <div class='eyebrow'>Pencarian</div>
+          <h1>Hasil pencarian</h1>
+          <p>Kata kunci: <data:blog.searchQuery/></p>
+        <b:elseif cond='data:blog.pageType == "archive"'/>
+          <div class='eyebrow'>Arsip</div>
+          <h1>Arsip tulisan</h1>
+          <p>Telusuri tulisan berdasarkan waktu terbit.</p>
+        <b:else/>
+          <div class='eyebrow'>Stories · Ideas · Perspectives</div>
+          <h1>Ruang untuk cerita dan perspektif.</h1>
+          <p>Menjelajahi kehidupan, gagasan, budaya, dan hal-hal sederhana yang membuat kita melihat dunia dari sudut pandang berbeda.</p>
+        </b:if>
       </div>
     </section>
   </b:if>
 
   <div class='container content-shell'>
-    <main class='main-column' id='main-content'>
+    <main class='main-column' id='main-content' tabindex='-1'>
       <b:if cond='data:blog.pageType == "index"'>
-        <div class='section-heading'>
-          <h2>Latest Stories</h2>
-          <a href='/search'>Jelajahi semua →</a>
-        </div>
+        <b:if cond='data:blog.searchLabel'>
+        <b:elseif cond='data:blog.searchQuery'/>
+        <b:else/>
+          <div class='section-heading'>
+            <h2>Latest Stories</h2>
+            <a href='/search'>Jelajahi semua →</a>
+          </div>
+        </b:if>
       </b:if>
 
       <b:section class='main' id='main' maxwidgets='1' showaddelement='no'>
@@ -292,23 +376,37 @@ button { cursor: pointer; }
             <b:widget-setting name='postsPerAd'>1</b:widget-setting>
           </b:widget-settings>
           <b:includable id='main' var='this'>
-            <b:if cond='data:blog.pageType == "item"'>
+            <b:include name='status-message'/>
+            <b:if cond='data:blog.pageType == "static_page"'>
+              <b:loop values='data:posts' var='post'>
+                <article class='post-outer static-page'>
+                  <div class='post-header'>
+                    <h1 class='post-title'><data:post.title/></h1>
+                  </div>
+                  <div class='post-body' id='article-content'>
+                    <data:post.body/>
+                  </div>
+                </article>
+              </b:loop>
+            <b:elseif cond='data:blog.pageType == "item"'/>
               <b:loop values='data:posts' var='post'>
                 <article class='post-outer' itemscope='itemscope' itemtype='https://schema.org/BlogPosting'>
+                  <meta expr:content='data:post.url' itemprop='mainEntityOfPage'/>
+                  <b:if cond='data:post.featuredImage'>
+                    <meta expr:content='data:post.featuredImage' itemprop='image'/>
+                  </b:if>
+                  <span itemprop='publisher' itemscope='itemscope' itemtype='https://schema.org/Organization'><meta expr:content='data:blog.title' itemprop='name'/></span>
                   <div class='post-header'>
                     <b:if cond='data:post.labels'>
                       <a class='post-label' expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a>
                     </b:if>
                     <h1 class='post-title' itemprop='headline'><data:post.title/></h1>
                     <div class='post-meta'>
-                      <span><data:post.author.name/></span>
+                      <span itemprop='author' itemscope='itemscope' itemtype='https://schema.org/Person'><span itemprop='name'><data:post.author.name/></span></span>
                       <span><data:post.timestamp/></span>
                       <span class='reading-time'>Estimasi membaca</span>
                     </div>
                   </div>
-                  <b:if cond='data:post.featuredImage'>
-                    <img class='post-featured-image' expr:alt='data:post.title' expr:src='data:post.featuredImage' fetchpriority='high'/>
-                  </b:if>
                   <div class='post-body' id='article-content' itemprop='articleBody'>
                     <data:post.body/>
                   </div>
@@ -321,21 +419,24 @@ button { cursor: pointer; }
                       </div>
                     </b:if>
                     <div class='share-row'>
-                      <a expr:href='&quot;https://www.facebook.com/sharer/sharer.php?u=&quot; + data:post.url' rel='noopener' target='_blank'>Facebook</a>
-                      <a expr:href='&quot;https://twitter.com/intent/tweet?url=&quot; + data:post.url' rel='noopener' target='_blank'>X / Twitter</a>
-                      <a expr:href='&quot;https://api.whatsapp.com/send?text=&quot; + data:post.url' rel='noopener' target='_blank'>WhatsApp</a>
+                      <a expr:href='&quot;https://www.facebook.com/sharer/sharer.php?u=&quot; + data:post.url' rel='noopener noreferrer' target='_blank'>Facebook</a>
+                      <a expr:href='&quot;https://twitter.com/intent/tweet?url=&quot; + data:post.url' rel='noopener noreferrer' target='_blank'>X / Twitter</a>
+                      <a expr:href='&quot;https://api.whatsapp.com/send?text=&quot; + data:post.url' rel='noopener noreferrer' target='_blank'>WhatsApp</a>
                     </div>
                     <div class='author-box'>
-                      <div class='author-avatar'>H</div>
+                      <div aria-hidden='true' class='author-avatar' expr:data-name='data:post.author.name'>H</div>
                       <div><h3><data:post.author.name/></h3><p>Penulis di Hanashiku — berbagi cerita, ide, dan perspektif tentang kehidupan.</p></div>
                     </div>
-                    <div class='related-block'>
+                    <div class='related-block' expr:data-url='data:post.url' hidden='hidden' id='related-posts'>
+                      <b:if cond='data:post.labels'>
+                        <span hidden='hidden' id='related-label'><data:post.labels.first.name/></span>
+                      </b:if>
                       <h2>Explore More</h2>
-                      <p class='related-placeholder'>Temukan cerita lainnya melalui kategori dan label di atas.</p>
+                      <div class='related-grid'></div>
                     </div>
                   </div>
                   <b:if cond='data:post.allowComments'>
-                    <div class='comments' id='comments'>
+                    <div class='comments-wrap'>
                       <b:include data='post' name='comments'/>
                     </div>
                   </b:if>
@@ -345,7 +446,7 @@ button { cursor: pointer; }
               <div class='post-grid'>
                 <b:loop values='data:posts' var='post'>
                   <article class='post-card'>
-                    <a class='post-thumb' expr:href='data:post.url' expr:aria-label='data:post.title'>
+                    <a class='post-thumb' expr:href='data:post.url' expr:aria-label='data:post.title' tabindex='-1'>
                       <b:if cond='data:post.featuredImage'>
                         <img expr:alt='data:post.title' expr:src='data:post.featuredImage' loading='lazy'/>
                       <b:else/>
@@ -368,20 +469,22 @@ button { cursor: pointer; }
             <b:include name='nextprev'/>
           </b:includable>
           <b:includable id='nextprev'>
-            <nav aria-label='Navigasi halaman' class='blog-pager'>
-              <b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>← Lebih baru</a></b:if>
-              <b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'>Artikel lebih lama →</a></b:if>
-            </nav>
+            <b:if cond='data:newerPageUrl or data:olderPageUrl'>
+              <nav aria-label='Navigasi halaman' class='blog-pager'>
+                <b:if cond='data:newerPageUrl'><a class='pager-newer' expr:href='data:newerPageUrl' rel='prev'>← Lebih baru</a></b:if>
+                <b:if cond='data:olderPageUrl'><a class='pager-older' expr:href='data:olderPageUrl' rel='next'>Artikel lebih lama →</a></b:if>
+              </nav>
+            </b:if>
           </b:includable>
-          <b:includable id='comments' var='post'>
-            <div class='comments'>
-              <h4>Diskusi</h4>
-              <b:if cond='data:post.commentHtml'>
-                <data:post.commentHtml/>
-              <b:else/>
-                <p class='related-placeholder'>Kolom komentar dikelola melalui pengaturan komentar Blogger.</p>
-              </b:if>
-            </div>
+          <b:includable id='status-message'>
+            <b:if cond='data:navMessage'>
+              <div class='status-msg-wrap'>
+                <data:navMessage/>
+                <b:if cond='data:blog.pageType == "error_page"'>
+                  <p><a expr:href='data:blog.homepageUrl'>← Kembali ke beranda</a></p>
+                </b:if>
+              </div>
+            </b:if>
           </b:includable>
         </b:widget>
       </b:section>
@@ -391,7 +494,7 @@ button { cursor: pointer; }
       <b:section class='sidebar-widgets' id='sidebar' maxwidgets='8' showaddelement='yes'>
         <b:widget id='HTML1' locked='false' title='Search Hanashiku' type='HTML' version='2' visible='true'>
           <b:widget-settings><b:widget-setting name='content'><![CDATA[<form action="/search" class="search-form" method="get" role="search"><input name="q" type="search" placeholder="Cari artikel..." aria-label="Cari artikel"><button type="submit" aria-label="Cari">⌕</button></form>]]></b:widget-setting></b:widget-settings>
-          <b:includable id='main'><div class='widget-content'><data:content/></div></b:includable>
+          <b:includable id='main'><b:if cond='data:title != &quot;&quot;'><h3><data:title/></h3></b:if><div class='widget-content'><data:content/></div></b:includable>
         </b:widget>
         <b:widget id='PopularPosts1' locked='false' title='Popular Stories' type='PopularPosts' version='2' visible='true'>
           <b:widget-settings>
@@ -446,7 +549,7 @@ button { cursor: pointer; }
     </div>
   </footer>
 
-  <button aria-label='Kembali ke atas' class='back-to-top' id='back-to-top' type='button'>↑</button>
+  <button aria-label='Kembali ke atas' class='back-to-top' id='back-to-top' type='button'><svg aria-hidden='true' class='icon ' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M12 19V5M5 12l7-7 7 7'/></svg></button>
 
   <script type='text/javascript'>
   //<![CDATA[
@@ -457,19 +560,20 @@ button { cursor: pointer; }
     var mobileNav = document.getElementById('mobile-nav');
     var progress = document.getElementById('reading-progress');
     var backTop = document.getElementById('back-to-top');
+    var article = document.getElementById('article-content');
 
+    /* ---- Tema ---- */
     function applyTheme(theme) {
       root.setAttribute('data-theme', theme);
       if (themeButton) {
-        themeButton.textContent = theme === 'dark' ? '☀' : '☾';
         themeButton.setAttribute('aria-label', theme === 'dark' ? 'Aktifkan light mode' : 'Aktifkan dark mode');
       }
     }
-    var savedTheme = null;
-    try { savedTheme = localStorage.getItem('hanashiku-theme'); } catch (e) {}
-    var initialTheme = savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var initialTheme = root.getAttribute('data-theme');
+    if (initialTheme !== 'dark' && initialTheme !== 'light') {
+      initialTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
     applyTheme(initialTheme);
-
     if (themeButton) {
       themeButton.addEventListener('click', function () {
         var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -477,47 +581,86 @@ button { cursor: pointer; }
         try { localStorage.setItem('hanashiku-theme', next); } catch (e) {}
       });
     }
+
+    /* ---- Menu mobile ---- */
+    function setMenu(open) {
+      if (!menuButton || !mobileNav) return;
+      mobileNav.classList.toggle('is-open', open);
+      menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuButton.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+    }
     if (menuButton && mobileNav) {
       menuButton.addEventListener('click', function () {
-        var opened = mobileNav.classList.toggle('is-open');
-        menuButton.setAttribute('aria-expanded', opened ? 'true' : 'false');
-        menuButton.textContent = opened ? '×' : '☰';
+        setMenu(!mobileNav.classList.contains('is-open'));
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && mobileNav.classList.contains('is-open')) {
+          setMenu(false);
+          menuButton.focus();
+        }
       });
     }
+
+    /* ---- Penanda menu aktif ---- */
+    function normPath(p) {
+      try { p = decodeURIComponent(p); } catch (e) {}
+      return p.replace(/\/+$/, '') || '/';
+    }
+    var here = normPath(location.pathname);
+    document.querySelectorAll('.primary-nav a, .mobile-nav a').forEach(function (a) {
+      if (normPath(a.pathname) === here) {
+        a.classList.add('is-active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+
     var year = document.getElementById('current-year');
     if (year) year.textContent = new Date().getFullYear();
 
+    /* ---- Progress baca + back to top ---- */
     function onScroll() {
-      var doc = document.documentElement;
-      var max = doc.scrollHeight - doc.clientHeight;
-      var pct = max > 0 ? (window.scrollY / max) * 100 : 0;
-      if (progress) progress.style.width = pct + '%';
+      if (progress) {
+        var pct = 0;
+        if (article) {
+          var r = article.getBoundingClientRect();
+          var total = r.height - window.innerHeight * 0.6;
+          pct = total > 0 ? (-r.top / total) * 100 : (r.bottom < window.innerHeight ? 100 : 0);
+          pct = Math.max(0, Math.min(100, pct));
+        }
+        progress.style.width = pct + '%';
+      }
       if (backTop) backTop.classList.toggle('visible', window.scrollY > 450);
     }
+    if (progress && !article) progress.style.display = 'none';
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     if (backTop) backTop.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // Build a table of contents from article headings, when at least two exist.
-    var article = document.getElementById('article-content');
+    /* ---- Halaman artikel ---- */
     if (article) {
-      var headings = article.querySelectorAll('h2, h3');
-      if (headings.length >= 2) {
+      // Daftar isi (minimal dua heading berisi teks)
+      var items = [];
+      article.querySelectorAll('h2, h3').forEach(function (heading, index) {
+        var text = (heading.textContent || '').trim();
+        if (!text) return;
+        if (!heading.id) heading.id = 'hanashiku-heading-' + (index + 1);
+        items.push({ el: heading, text: text });
+      });
+      if (items.length >= 2) {
         var box = document.createElement('details');
         box.className = 'toc-box';
         box.open = true;
         var summary = document.createElement('summary');
         summary.textContent = 'Daftar Isi';
         var list = document.createElement('ol');
-        headings.forEach(function (heading, index) {
-          if (!heading.id) heading.id = 'hanashiku-heading-' + (index + 1);
+        items.forEach(function (item) {
           var li = document.createElement('li');
-          if (heading.tagName.toLowerCase() === 'h3') li.style.marginLeft = '14px';
+          if (item.el.tagName.toLowerCase() === 'h3') li.style.marginLeft = '14px';
           var link = document.createElement('a');
-          link.href = '#' + heading.id;
-          link.textContent = heading.textContent;
+          link.href = '#' + item.el.id;
+          link.textContent = item.text;
           li.appendChild(link);
           list.appendChild(li);
         });
@@ -526,10 +669,71 @@ button { cursor: pointer; }
         article.parentNode.insertBefore(box, article);
       }
 
-      var words = (article.innerText || '').trim().split(/\s+/).filter(Boolean).length;
-      var minutes = Math.max(1, Math.ceil(words / 200));
+      // Estimasi waktu baca
+      var words = ((article.innerText || article.textContent || '')).trim().split(/\s+/).filter(Boolean).length;
       var time = document.querySelector('.reading-time');
-      if (time) time.textContent = minutes + ' menit membaca';
+      if (time) time.textContent = Math.max(1, Math.ceil(words / 200)) + ' menit membaca';
+
+      // Gambar di dalam artikel: lazy-load kecuali yang pertama
+      article.querySelectorAll('img').forEach(function (img, i) {
+        if (i > 0 && !img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
+      });
+    }
+
+    /* ---- Inisial penulis ---- */
+    document.querySelectorAll('.author-avatar[data-name]').forEach(function (el) {
+      var name = (el.getAttribute('data-name') || '').trim();
+      if (name) el.textContent = name.charAt(0).toUpperCase();
+    });
+
+    /* ---- Related posts (dari feed label yang sama) ---- */
+    var related = document.getElementById('related-posts');
+    if (related && window.fetch) {
+      var labelEl = document.getElementById('related-label');
+      var label = labelEl ? labelEl.textContent.trim() : '';
+      var grid = related.querySelector('.related-grid');
+      var currentPath = '';
+      try { currentPath = new URL(related.getAttribute('data-url'), location.href).pathname; } catch (e) {}
+      var feedUrl = '/feeds/posts/default' + (label ? '/-/' + encodeURIComponent(label) : '') + '?alt=json&max-results=8';
+      fetch(feedUrl)
+        .then(function (res) { return res.ok ? res.json() : Promise.reject(); })
+        .then(function (data) {
+          var entries = (data.feed && data.feed.entry) || [];
+          var shown = 0;
+          entries.forEach(function (entry) {
+            if (shown >= 4) return;
+            var href = '';
+            (entry.link || []).forEach(function (l) { if (l.rel === 'alternate') href = l.href; });
+            if (!href) return;
+            var path = '';
+            try { path = new URL(href, location.href).pathname; } catch (e) { return; }
+            if (!path || path === currentPath) return;
+
+            var a = document.createElement('a');
+            a.className = 'related-item';
+            a.href = path;
+
+            var thumb = entry['media$thumbnail'] && entry['media$thumbnail'].url;
+            if (thumb) {
+              var box = document.createElement('span');
+              box.className = 'thumb';
+              var img = document.createElement('img');
+              img.alt = '';
+              img.loading = 'lazy';
+              img.src = thumb.replace(/\/s\d+(-c)?\//, '/w480-h300-c/').replace(/=s\d+(-c)?$/, '=w480-h300-c');
+              box.appendChild(img);
+              a.appendChild(box);
+            }
+            var title = document.createElement('span');
+            title.className = 'title';
+            title.textContent = (entry.title && entry.title.$t) || path;
+            a.appendChild(title);
+            grid.appendChild(a);
+            shown++;
+          });
+          if (shown) related.hidden = false;
+        })
+        .catch(function () {});
     }
   })();
   //]]>
