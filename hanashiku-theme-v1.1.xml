@@ -301,7 +301,7 @@ html[data-theme='dark'] .icon-moon { display: none; }
   <header class='site-header'>
     <div class='container header-main'>
       <a class='brand' expr:href='data:blog.homepageUrl'>HANASHIKU<span class='brand-dot'>.</span></a>
-      <b:section class='primary-nav-section' id='header-menu' maxwidgets='1' showaddelement='yes'>
+      <b:section class='primary-nav-section' id='header-menu' showaddelement='yes'>
         <b:widget id='LinkList1' locked='false' title='Menu Navigasi' type='LinkList' version='2' visible='true'>
           <b:widget-settings>
             <b:widget-setting name='sorting'>NONE</b:widget-setting>
@@ -548,7 +548,7 @@ html[data-theme='dark'] .icon-moon { display: none; }
       <div class='footer-grid'>
         <div>
           <a class='footer-brand' expr:href='data:blog.homepageUrl'>HANASHIKU<span class='brand-dot'>.</span></a>
-          <b:section class='footer-brand-section' id='footer-brand-info' maxwidgets='1' showaddelement='yes'>
+          <b:section class='footer-brand-section' id='footer-brand-info' showaddelement='yes'>
             <b:widget id='Text1' locked='false' title='' type='Text' version='2' visible='true'>
               <b:widget-settings>
                 <b:widget-setting name='content'><![CDATA[Stories, ideas, and perspectives about life. Sebuah ruang untuk berbagi cerita, menemukan gagasan, dan melihat kehidupan dari sudut pandang yang berbeda.]]></b:widget-setting>
@@ -568,7 +568,7 @@ html[data-theme='dark'] .icon-moon { display: none; }
             </b:widget>
           </b:section>
         </div>
-        <b:section class='footer-col-section' id='footer-explore' maxwidgets='1' showaddelement='yes'>
+        <b:section class='footer-col-section' id='footer-explore' showaddelement='yes'>
           <b:widget id='LinkList2' locked='false' title='Explore' type='LinkList' version='2' visible='true'>
             <b:widget-settings>
               <b:widget-setting name='sorting'>NONE</b:widget-setting>
@@ -600,7 +600,7 @@ html[data-theme='dark'] .icon-moon { display: none; }
             </b:includable>
           </b:widget>
         </b:section>
-        <b:section class='footer-col-section' id='footer-information' maxwidgets='1' showaddelement='yes'>
+        <b:section class='footer-col-section' id='footer-information' showaddelement='yes'>
           <b:widget id='LinkList3' locked='false' title='Information' type='LinkList' version='2' visible='true'>
             <b:widget-settings>
               <b:widget-setting name='sorting'>NONE</b:widget-setting>
