@@ -146,7 +146,10 @@ button { cursor: pointer; }
 .site-intro h1 { margin: 5px 0 3px; font: 700 clamp(28px,4vw,44px)/1.15 var(--font-display); letter-spacing: -.035em; }
 .site-intro p { max-width: 650px; margin: 8px 0 0; color: var(--muted); font-size: 14px; }
 .content-shell { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 46px; padding: 34px 0 70px; }
+.content-shell.is-single { grid-template-columns: 1fr; }
 .main-column { min-width: 0; }
+.content-shell.is-single .main-column { width: 100%; max-width: 740px; margin-inline: auto; }
+.content-shell.is-single .sidebar { display: none; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin: 0 0 20px; padding-bottom: 12px; border-bottom: 2px solid var(--text); }
 .section-heading h2 { margin: 0; font: 700 25px/1.2 var(--font-display); letter-spacing: -.025em; }
 .section-heading a { color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
@@ -773,7 +776,7 @@ html[data-theme='dark'] .hanashiku-article .ha-step-key { color: #111315; }
     </section>
   </b:if>
 
-  <div class='container content-shell'>
+  <div expr:class='(data:view.isPost or data:view.isPage) ? &quot;container content-shell is-single&quot; : &quot;container content-shell&quot;'>
     <main class='main-column' id='main-content' tabindex='-1'>
       <b:if cond='data:view.isHomepage'>
         <div class='section-heading'>
@@ -924,12 +927,8 @@ html[data-theme='dark'] .hanashiku-article .ha-step-key { color: #111315; }
       </b:section>
     </main>
 
-    <aside class='sidebar' aria-label='Sidebar'>
-      <b:section class='sidebar-widgets' id='sidebar' showaddelement='yes'>
-        <b:widget id='HTML1' locked='false' title='Search Hanashiku' type='HTML' version='2' visible='true'>
-          <b:widget-settings><b:widget-setting name='content'><![CDATA[<form action="/search" class="search-form" method="get" role="search"><input name="q" type="search" placeholder="Cari artikel..." aria-label="Cari artikel"><button type="submit" aria-label="Cari"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></form>]]></b:widget-setting></b:widget-settings>
-          <b:includable id='main'><b:if cond='data:title != &quot;&quot;'><h3><data:title/></h3></b:if><div class='widget-content'><data:content/></div></b:includable>
-        </b:widget>
+    <aside aria-label='Sidebar' class='sidebar'>
+      <b:section class='sidebar-widgets' cond='not data:view.isPost and not data:view.isPage' id='sidebar' showaddelement='yes'>
         <b:widget id='PopularPosts1' locked='false' title='Popular Stories' type='PopularPosts' version='2' visible='true'>
           <b:widget-settings>
             <b:widget-setting name='numItemsToShow'>5</b:widget-setting>
