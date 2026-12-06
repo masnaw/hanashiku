@@ -377,6 +377,7 @@ html[data-theme='dark'] .hanashiku-article .ha-figure-link { box-shadow: 0 1px 2
   .hanashiku-article .ha-figure-link:hover img { transform: scale(1.015); }
 }
 .hanashiku-article .ha-figure-portrait .ha-figure-link img { aspect-ratio: 9 / 16; object-fit: cover; object-position: top; }
+.hanashiku-article .ha-figure-landscape .ha-figure-link img { aspect-ratio: 16 / 10; object-fit: cover; }
 .hanashiku-article .ha-zoom-hint { position: absolute; right: 14px; bottom: 14px; padding: 5px 10px; border-radius: 999px; background: rgba(17,19,21,.84); color: #fff; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: .04em; line-height: 1.2; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
 .hanashiku-article .ha-figure-link:hover .ha-zoom-hint,
 .hanashiku-article .ha-figure-link:focus-visible .ha-zoom-hint { opacity: 1; }
