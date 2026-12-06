@@ -4,5 +4,6 @@
 
 # Izinkan folder & file khusus tema
 !.gitignore
+!README.md
 !hanashiku-theme-v1.xml
 "@ | Out-File -FilePath .gitignore -Encoding utf8
