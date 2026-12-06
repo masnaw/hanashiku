@@ -1,0 +1,8 @@
+@"
+# Abaikan semua file secara default
+*
+
+# Izinkan folder & file khusus tema
+!.gitignore
+!hanashiku-theme-v1.xml
+"@ | Out-File -FilePath .gitignore -Encoding utf8

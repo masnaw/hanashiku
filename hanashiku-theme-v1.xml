@@ -1,0 +1,1546 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false'
+      b:defaultwidgetversion='2'
+      b:layoutsVersion='3'
+      b:responsive='true'
+      lang='id'
+      expr:dir='data:blog.languageDirection'
+      xmlns='http://www.w3.org/1999/xhtml'
+      xmlns:b='http://www.google.com/2005/gml/b'
+      xmlns:data='http://www.google.com/2005/gml/data'
+      xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <meta content='text/html; charset=UTF-8' http-equiv='Content-Type'/>
+  <meta content='IE=edge' http-equiv='X-UA-Compatible'/>
+  <meta content='#f7f7f5' id='meta-theme-color' name='theme-color'/>
+  <meta content='Hanashiku' name='author'/>
+  <b:include data='blog' name='all-head-content'/>
+  <link href='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cstyle%3E.b%7Bfill:%23171717%7D.f%7Bfill:%23f7f7f5%7D.d%7Bfill:%23f26464%7D@media(prefers-color-scheme:dark)%7B.b%7Bstroke:%23343a3e;stroke-width:2%7D.f%7Bfill:%23f3f3f1%7D%7D%3C/style%3E%3Crect class=%22b%22 x=%222%22 y=%222%22 width=%2260%22 height=%2260%22 rx=%2211%22/%3E%3Cpath class=%22f%22 d=%22M10.5 14h14.5v2.6c-2.3.3-3.5 1.1-3.5 3.4v10h10.5v-10c0-2.3-1.2-3.1-3.5-3.4V14H43v2.6c-2.3.3-3.5 1.1-3.5 3.4v24c0 2.3 1.2 3.1 3.5 3.4V50H28.5v-2.6c2.3-.3 3.5-1.1 3.5-3.4V33.4H21.5V44c0 2.3 1.2 3.1 3.5 3.4V50H10.5v-2.6c2.3-.3 3.5-1.1 3.5-3.4V20c0-2.3-1.2-3.1-3.5-3.4V14z%22/%3E%3Ccircle class=%22d%22 cx=%2250%22 cy=%2245.8%22 r=%224.5%22/%3E%3C/svg%3E' rel='icon' type='image/svg+xml'/>
+  <title><data:blog.pageTitle/></title>
+  <b:if cond='data:view.isHomepage'>
+    <script type='application/ld+json'>
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Hanashiku",
+      "url": "https://www.hanashiku.com",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.hanashiku.com/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+  </b:if>
+  <script type='text/javascript'>
+  //<![CDATA[
+  (function(){try{var t=localStorage.getItem('hanashiku-theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){t='dark';}if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);var m=document.getElementById('meta-theme-color');if(m)m.setAttribute('content',t==='dark'?'#111315':'#f7f7f5');}}catch(e){}})();
+  //]]>
+  </script>
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400&amp;display=swap' rel='stylesheet'/>
+
+  <b:skin><![CDATA[
+/* ==========================================================
+   HANASHIKU THEME v1 — Modern Newspaper / Personal Lifestyle
+   Website : https://www.hanashiku.com
+   ========================================================== */
+:root {
+  color-scheme: light;
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --surface-2: #efefec;
+  --text: #171717;
+  --muted: #595959;
+  --line: #deded9;
+  --accent: #c52b2b;
+  --accent-hover: #a12020;
+  --mark-bg: #171717;
+  --mark-fg: #f7f7f5;
+  --mark-dot: #f26464;
+  --header-bg: rgba(247,247,245,.94);
+  --font-body: 'DM Sans', Arial, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --container: 1200px;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #111315;
+  --surface: #1c2023;
+  --surface-2: #252a2e;
+  --text: #f3f3f1;
+  --muted: #a8adb0;
+  --line: #343a3e;
+  --accent: #f26464;
+  --accent-hover: #ff8080;
+  --mark-bg: #f3f3f1;
+  --mark-fg: #111315;
+  --mark-dot: #c52b2b;
+  --header-bg: rgba(17,19,21,.94);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.7;
+  transition: background .22s ease, color .22s ease;
+}
+img { max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); }
+button, input { font: inherit; }
+button { cursor: pointer; }
+.container { width: min(calc(100% - 40px), var(--container)); margin-inline: auto; }
+.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 9999; background: var(--text); color: var(--bg); padding: 10px 14px; }
+.skip-link:focus { left: 8px; }
+.visually-hidden:where(:not(:focus-within, :active)) { position: absolute !important; clip-path: inset(50%) !important; overflow: hidden !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; border: 0 !important; white-space: nowrap !important; }
+.site-header {
+  position: sticky; top: 0; z-index: 1000; background: var(--header-bg);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
+}
+.header-main { min-height: 82px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; }
+.brand { justify-self: start; display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 28px; font-weight: 800; letter-spacing: -.05em; line-height: 1; }
+.brand-mark { flex: none; display: block; width: 32px; height: 32px; }
+.brand-mark-footer { width: 28px; height: 28px; }
+@media (prefers-reduced-motion: no-preference) {
+  .brand-mark { transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
+  .brand:hover .brand-mark,
+  .footer-brand:hover .brand-mark { transform: scale(1.06); }
+}
+.brand-dot { color: var(--accent); }
+.primary-nav { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 22px; }
+.primary-nav a { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; white-space: nowrap; }
+.header-actions { justify-self: end; display: flex; align-items: center; gap: 9px; }
+.icon-button, .menu-toggle {
+  width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--text);
+}
+.icon-button:hover, .menu-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.menu-toggle { display: none; }
+.mobile-nav { display: none; padding: 0 0 16px; }
+.mobile-nav.is-open { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 16px; }
+.mobile-nav a { padding: 11px 0; border-top: 1px solid var(--line); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.top-rule { position: relative; height: 3px; background: var(--text); overflow: hidden; }
+.top-rule span {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: var(--accent); transform-origin: left; transform: scaleX(0.086);
+  will-change: transform;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .top-rule span {
+      animation: top-rule-progress auto linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes top-rule-progress {
+  from { transform: scaleX(0.086); }
+  to { transform: scaleX(1); }
+}
+.site-intro { padding: 38px 0 22px; border-bottom: 1px solid var(--line); }
+.eyebrow { color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+.site-intro h1 { margin: 5px 0 3px; font: 700 clamp(28px,4vw,44px)/1.15 var(--font-display); letter-spacing: -.035em; }
+.site-intro p { max-width: 650px; margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+.content-shell { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 46px; padding: 34px 0 70px; }
+.main-column { min-width: 0; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin: 0 0 20px; padding-bottom: 12px; border-bottom: 2px solid var(--text); }
+.section-heading h2 { margin: 0; font: 700 25px/1.2 var(--font-display); letter-spacing: -.025em; }
+.section-heading a { color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+.post-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px 22px; }
+.post-card { min-width: 0; }
+.post-card:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 1fr; gap: 25px; align-items: center; padding-bottom: 25px; border-bottom: 1px solid var(--line); }
+.post-thumb { display: block; overflow: hidden; background: var(--surface-2); aspect-ratio: 16/10; }
+.post-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.post-thumb:hover img { transform: scale(1.035); }
+.thumb-placeholder { width: 100%; height: 100%; min-height: 150px; display: grid; place-items: center; color: var(--muted); font: 700 12px var(--font-body); letter-spacing: .12em; }
+.post-card-body { padding-top: 12px; }
+.post-card:first-child .post-card-body { padding-top: 0; }
+.post-label { display: inline-block; color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.post-card h2 { margin: 6px 0 8px; font: 700 21px/1.25 var(--font-display); letter-spacing: -.025em; }
+.post-card:first-child h2 { font-size: clamp(25px,3vw,36px); }
+.post-meta { display: flex; flex-wrap: wrap; gap: 7px 12px; color: var(--muted); font-size: 12px; }
+.post-snippet { margin: 9px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.read-more { display: inline-block; margin-top: 12px; color: var(--text); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+.read-more::after { content: ' \2192'; color: var(--accent); }
+.sidebar { min-width: 0; }
+.sidebar .widget { margin-bottom: 28px; padding: 20px; border: 1px solid var(--line); background: var(--surface); }
+.sidebar .widget > h2, .sidebar .widget > h3, .sidebar .widget > .title { margin: 0 0 15px; padding-bottom: 10px; border-bottom: 2px solid var(--text); font: 700 18px var(--font-display); }
+.sidebar ul { margin: 0; padding: 0; list-style: none; }
+.sidebar li { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px; display: flow-root; }
+.sidebar li:last-child { border-bottom: 0; }
+.sidebar .PopularPosts .post { padding: 10px 0; border-bottom: 1px solid var(--line); display: flow-root; }
+.sidebar .PopularPosts .post:last-child { border-bottom: 0; }
+.sidebar .PopularPosts .post-title, .sidebar .PopularPosts .item-title { margin: 0; padding: 0; border: 0; font: 600 14px/1.4 var(--font-display); }
+.sidebar .PopularPosts .item-thumbnail { float: left; width: 72px; margin: 0 12px 4px 0; }
+.sidebar .PopularPosts .item-thumbnail img { display: block; width: 72px; height: 54px; object-fit: cover; }
+.sidebar .PopularPosts .item-content { overflow: hidden; }
+.sidebar .cloud-label-widget-content { display: flex; flex-wrap: wrap; gap: 7px; }
+.sidebar .label-size a { display: inline-block; padding: 4px 9px; border: 1px solid var(--line); border-radius: 3px; font-size: 12px; }
+.search-form { display: flex; border: 1px solid var(--line); background: var(--surface); }
+.search-form input { min-width: 0; width: 100%; padding: 11px 12px; border: 0; outline: 0; color: var(--text); background: transparent; }
+.search-form button { width: 44px; flex: 0 0 44px; border: 0; background: var(--text); color: var(--bg); display: grid; place-items: center; }
+.post-outer { min-width: 0; }
+.post-title, h1.post-title { margin: 7px 0 12px; font: 700 clamp(30px,4.5vw,48px)/1.13 var(--font-display); letter-spacing: -.04em; }
+.post-header .post-label { margin-bottom: 5px; }
+.post-body { color: var(--text); font-size: 17px; line-height: 1.85; overflow-wrap: anywhere; }
+.post-body h2 { margin: 1.8em 0 .55em; font: 700 29px/1.25 var(--font-display); }
+.post-body h3 { margin: 1.6em 0 .5em; font: 700 23px/1.3 var(--font-display); }
+.post-body p { margin: 0 0 1.35em; }
+.post-body img { display: block; max-width: 100%; height: auto; margin: 24px auto; }
+.post-body blockquote { margin: 28px 0; padding: 8px 0 8px 22px; border-left: 3px solid var(--accent); color: var(--muted); font: italic 21px/1.55 var(--font-display); }
+.post-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.post-body a:hover { color: var(--accent-hover); }
+.post-body pre, .post-body code { max-width: 100%; overflow-x: auto; }
+.post-body table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.post-body th, .post-body td { padding: 9px; border: 1px solid var(--line); }
+.post-body iframe, .post-body video, .post-body embed { max-width: 100%; }
+.post-body ul, .post-body ol { margin: 0 0 1.35em; padding-left: 1.4em; }
+.post-body pre { padding: 14px 16px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 4px; font-size: 14px; line-height: 1.6; }
+.post-body code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; }
+.post-body :not(pre) > code { padding: .12em .42em; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-2); color: var(--text); }
+.post-body kbd { display: inline-block; padding: .1em .46em; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; background: var(--surface); box-shadow: 0 1px 0 var(--line); color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .82em; font-weight: 600; line-height: 1.35; vertical-align: baseline; }
+.post-body figure { margin: 24px 0; }
+.post-body figcaption, .post-body .tr-caption { color: var(--muted); font-size: 13px; text-align: center; }
+.post-footer { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); }
+.post-labels { display: flex; flex-wrap: wrap; gap: 7px; margin: 15px 0; }
+.post-labels a { padding: 5px 10px; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); font-size: 12px; }
+.post-labels a:hover { border-color: var(--accent); color: var(--accent); }
+.toc-box { margin: 25px 0; padding: 18px 20px; border: 1px solid var(--line); background: var(--surface); }
+.toc-box summary { cursor: pointer; font-weight: 700; }
+.toc-box > ol, .toc-box > ul { margin: 12px 0 0; padding-left: 22px; font-size: 14px; }
+.toc-box > ul { list-style-type: disc; }
+.toc-box > ul + ol { margin-top: 5px; }
+.toc-box ol ul { margin: 5px 0 0; padding-left: 18px; list-style-type: disc; }
+.toc-box li { margin: 5px 0; }
+.share-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+.share-row a { padding: 7px 12px; border: 1px solid var(--line); border-radius: 3px; font-size: 12px; font-weight: 700; }
+.share-row a:hover { border-color: var(--accent); color: var(--accent); }
+.author-box { display: flex; gap: 14px; margin: 30px 0; padding: 18px; background: var(--surface-2); }
+.author-avatar { flex: 0 0 48px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: #fff; font: 700 20px var(--font-display); }
+.author-box h3 { margin: 0 0 3px; font: 700 17px var(--font-display); }
+.author-box p { margin: 0; color: var(--muted); font-size: 13px; }
+.related-block { margin: 35px 0; }
+.related-block[hidden] { display: none; }
+.related-block h2 { padding-bottom: 10px; border-bottom: 2px solid var(--text); font: 700 22px var(--font-display); }
+.related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 18px; margin-top: 16px; }
+.related-item { display: block; }
+.related-item .thumb { display: block; overflow: hidden; aspect-ratio: 16/10; background: var(--surface-2); }
+.related-item img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.related-item .thumb-placeholder { min-height: 100%; }
+.related-item .title { display: block; margin-top: 8px; font: 700 16px/1.3 var(--font-display); letter-spacing: -.01em; }
+.blog-pager { display: flex; justify-content: space-between; gap: 12px; margin: 30px 0; }
+.blog-pager a { padding: 10px 15px; border: 1px solid var(--line); font-size: 12px; font-weight: 700; }
+.blog-pager a:hover { border-color: var(--accent); }
+.blog-pager .pager-older { margin-left: auto; }
+.comments-wrap { margin-top: 35px; }
+.comments-wrap .comments { margin-top: 0; }
+.comments-wrap h3, .comments-wrap h4 { margin: 0 0 16px; padding-bottom: 10px; border-bottom: 2px solid var(--text); font: 700 22px var(--font-display); }
+.comments-wrap ol, .comments-wrap ul, .comments-wrap dl, .comments-wrap dd { margin: 0; padding: 0; list-style: none; }
+.comments-wrap iframe { width: 100%; max-width: 100%; border: 0; }
+.comments-wrap .avatar-image-container { float: left; width: 36px; height: 36px; margin-right: 12px; overflow: hidden; border-radius: 50%; background: var(--surface-2); }
+.comments-wrap .avatar-image-container img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.comments-wrap .comment-block { margin-left: 48px; }
+.comments-wrap .comment { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.comments-wrap .user { font-weight: 700; font-style: normal; }
+.comments-wrap .datetime, .comments-wrap .comment-actions { color: var(--muted); font-size: 12px; }
+.status-msg-wrap { margin: 0 0 20px; padding: 15px; background: var(--surface-2); color: var(--muted); }
+.status-msg-wrap a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.site-footer { padding: 42px 0 22px; border-top: 3px solid var(--text); background: var(--surface); }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 35px; }
+.site-footer .footer-grid > div:first-child { display: flex; flex-direction: column; align-items: flex-start; }
+.footer-brand { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 10px; font: 800 26px/1 var(--font-display); letter-spacing: -.045em; }
+.footer-grid p { max-width: 360px; margin: 0; color: var(--muted); font-size: 13px; }
+.footer-desc { min-height: 3em; }
+.footer-grid h3 { margin: 0 0 12px; font: 700 16px var(--font-display); }
+.footer-links { display: grid; gap: 8px; color: var(--muted); font-size: 13px; }
+.footer-bottom { display: flex; justify-content: space-between; gap: 15px; margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+.back-to-top { position: fixed; right: 20px; bottom: 20px; z-index: 900; width: 42px; height: 42px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--text); color: var(--bg); opacity: 0; pointer-events: none; transform: translateY(8px); transition: .2s ease; }
+.back-to-top.visible { opacity: 1; pointer-events: auto; transform: none; }
+.widget { overflow-wrap: anywhere; }
+.widget-content { font-size: 13px; }
+.feed-links, .blog-feeds { display: none; }
+.icon { width: 18px; height: 18px; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon-sun, .menu-toggle .icon-close { display: none; }
+html[data-theme='dark'] .icon-sun { display: block; }
+html[data-theme='dark'] .icon-moon { display: none; }
+.menu-toggle[aria-expanded='true'] .icon-close { display: block; }
+.menu-toggle[aria-expanded='true'] .icon-menu { display: none; }
+.header-search { width: 190px; }
+.header-search input { padding: 9px 12px; font-size: 14px; }
+.mobile-search { grid-column: 1 / -1; margin-bottom: 8px; }
+.primary-nav a.is-active, .mobile-nav a.is-active { color: var(--accent); }
+.primary-nav a.is-active { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.search-form input:focus-visible { outline: 0; }
+.search-form:focus-within { border-color: var(--accent); }
+#main-content:focus { outline: 0; }
+/* ---- Komponen artikel terstruktur (.hanashiku-article) ---- */
+.hanashiku-article { container-type: inline-size; }
+.site-intro h1,
+.post-title,
+h1.post-title,
+.hanashiku-article .ha-hero-title,
+.hanashiku-article h2.ha-section-title,
+.hanashiku-article .ha-event h3,
+.hanashiku-article .ha-card h3,
+.hanashiku-article .ha-author h3,
+.hanashiku-article .ha-instagram-title,
+.hanashiku-article h2.ha-closing-title { text-wrap: balance; }
+.hanashiku-article p,
+.hanashiku-article li,
+.hanashiku-article dd,
+.hanashiku-article figcaption { text-wrap: pretty; }
+.hanashiku-article .ha-lead { margin: 0 0 1.5em; padding: 18px 20px; border-left: 3px solid var(--accent); background: var(--surface-2); color: var(--text); font-size: 1.05em; font-weight: 500; line-height: 1.75; }
+.hanashiku-article .ha-hero { margin: 0 0 1.8em; padding: clamp(20px, 4vw, 30px); border: 1px solid var(--line); border-top: 3px solid var(--text); background: var(--surface); background: color-mix(in oklab, var(--accent) 3%, var(--surface)); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 26px -14px rgba(0,0,0,.1); }
+html[data-theme='dark'] .hanashiku-article .ha-hero { box-shadow: 0 1px 2px rgba(0,0,0,.25), 0 12px 30px -14px rgba(0,0,0,.45); }
+.hanashiku-article .ha-kicker { display: inline-block; margin: 0 0 10px; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; line-height: 1.4; }
+.hanashiku-article .ha-hero-title { margin: 0 0 10px; color: var(--text); font-family: var(--font-display); font-size: clamp(1.5rem, 1rem + 1.8vw, 2rem); font-weight: 700; line-height: 1.2; letter-spacing: -.03em; }
+.hanashiku-article .ha-hero-desc { margin: 0; max-width: 64ch; color: var(--muted); font-size: .94em; line-height: 1.7; }
+.hanashiku-article .ha-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 18px; margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
+.hanashiku-article .ha-meta-item { min-width: 0; }
+.hanashiku-article .ha-meta-label { display: block; margin: 0 0 2px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.hanashiku-article .ha-meta-value { display: block; margin: 0; color: var(--text); font-size: 14px; font-weight: 600; line-height: 1.45; }
+.hanashiku-article .ha-instagram { margin: 28px auto; padding: 16px; max-width: 574px; border: 1px solid var(--line); border-top: 3px solid var(--text); border-radius: 4px; background: var(--surface); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 20px -12px rgba(0,0,0,.08); }
+.hanashiku-article .ha-instagram-inner { display: flex; justify-content: center; }
+.hanashiku-article .ha-instagram-card { width: 100%; padding: 20px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-2); background: color-mix(in oklab, var(--accent) 3%, var(--surface-2)); text-align: start; }
+.hanashiku-article .ha-instagram-title { margin: 0 0 8px; color: var(--text); font-family: var(--font-display); font-size: 19px; font-weight: 700; line-height: 1.3; letter-spacing: -.015em; }
+.hanashiku-article .ha-instagram-desc { margin: 0 0 16px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+.hanashiku-article .ha-instagram-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.hanashiku-article .ha-ig-btn { min-block-size: 38px; display: inline-flex; align-items: center; justify-content: center; padding: 7px 14px; border: 1px solid var(--line); border-radius: 4px; font-size: 13px; font-weight: 700; line-height: 1.3; text-decoration: none; transition: border-color .2s ease, background .2s ease, color .2s ease; }
+.hanashiku-article .ha-ig-load { border-color: var(--accent); background: var(--accent); color: #fff; }
+.hanashiku-article .ha-ig-load:hover,
+.hanashiku-article .ha-ig-load:focus-visible { border-color: var(--accent-hover); background: var(--accent-hover); color: #fff; }
+.hanashiku-article .ha-ig-load:disabled { opacity: .65; cursor: progress; }
+html[data-theme='dark'] .hanashiku-article .ha-ig-load { color: #111315; }
+.hanashiku-article .ha-ig-ext { background: var(--surface); color: var(--text); }
+.hanashiku-article .ha-ig-ext:hover,
+.hanashiku-article .ha-ig-ext:focus-visible { border-color: var(--accent); color: var(--accent); }
+.hanashiku-article .ha-instagram blockquote.instagram-media { margin: 0 auto !important; padding: 20px 16px !important; border: 1px solid var(--line) !important; border-left: 1px solid var(--line) !important; border-radius: 3px !important; background: var(--surface-2) !important; color: var(--muted) !important; font-family: var(--font-body) !important; font-style: normal !important; font-size: 14px !important; line-height: 1.6 !important; text-align: center; max-width: 540px !important; min-width: 0 !important; width: 100% !important; box-shadow: none !important; }
+.hanashiku-article .ha-instagram iframe { display: block; margin: 0 auto !important; max-width: 100% !important; }
+.hanashiku-article .ha-instagram figcaption { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 1.5; text-align: center; }
+html[data-theme='dark'] .hanashiku-article .ha-instagram { background: var(--surface); box-shadow: 0 1px 2px rgba(0,0,0,.22), 0 10px 24px -12px rgba(0,0,0,.45); }
+.hanashiku-article .ha-section { margin: 2.4em 0; }
+.hanashiku-article .ha-section ~ .ha-section,
+.hanashiku-article .ha-closing { content-visibility: auto; contain-intrinsic-size: auto none auto 600px; }
+.hanashiku-article h2.ha-section-title { margin: 0 0 18px; padding: 0 0 10px; border-bottom: 2px solid var(--text); color: var(--text); font-family: var(--font-display); font-size: clamp(1.4rem, 1rem + 1.4vw, 1.85rem); font-weight: 700; line-height: 1.25; letter-spacing: -.025em; }
+.hanashiku-article .ha-event-list { display: grid; grid-template-columns: 1fr; gap: 18px; margin: 20px 0 0; }
+.hanashiku-article .ha-flow-list { display: grid; grid-template-columns: 1fr; gap: 22px; margin: 20px 0 0; }
+.hanashiku-article .ha-event { container-type: inline-size; display: flex; flex-direction: column; padding: 20px; border: 1px solid var(--line); border-top: 3px solid var(--line); background: var(--surface); transition: border-color .2s ease, box-shadow .25s ease; }
+.hanashiku-article .ha-event:hover { border-color: var(--accent); box-shadow: 0 2px 6px rgba(0,0,0,.04), 0 12px 28px -14px rgba(0,0,0,.1); }
+html[data-theme='dark'] .hanashiku-article .ha-event:hover { box-shadow: 0 2px 8px rgba(0,0,0,.22), 0 14px 30px -14px rgba(0,0,0,.48); }
+.hanashiku-article .ha-event-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 10px; }
+.hanashiku-article .ha-date { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.hanashiku-article .ha-type { padding: 3px 8px; border: 1px solid var(--line); border-radius: 3px; background: var(--surface-2); color: var(--muted); font-size: 11px; font-weight: 600; line-height: 1.3; }
+.hanashiku-article .ha-event h3 { margin: 0 0 12px; color: var(--text); font-family: var(--font-display); font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: -.015em; }
+.hanashiku-article .ha-small { display: inline-block; color: var(--muted); font-family: var(--font-body); font-size: 13px; font-weight: 500; letter-spacing: 0; }
+.hanashiku-article .ha-info-list { margin: 0 0 12px; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+.hanashiku-article .ha-info-row { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 8px; font-size: 14px; line-height: 1.55; }
+.hanashiku-article .ha-info-row dt { margin: 0; color: var(--text); font-weight: 700; }
+.hanashiku-article .ha-info-row dd { margin: 0; color: var(--muted); }
+.hanashiku-article .ha-event-desc { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.7; }
+.hanashiku-article .ha-event-desc strong { color: var(--text); }
+.hanashiku-article .ha-figure { margin: 16px 0 14px; }
+.hanashiku-article .ha-figure:last-child { margin-bottom: 0; }
+.hanashiku-article .ha-figure-link { position: relative; display: block; overflow: hidden; padding: 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); text-decoration: none; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 20px -12px rgba(0,0,0,.1); transition: border-color .2s ease, box-shadow .25s ease; }
+.hanashiku-article .ha-figure-link:hover,
+.hanashiku-article .ha-figure-link:focus-visible { border-color: var(--accent); box-shadow: 0 4px 12px rgba(0,0,0,.06), 0 14px 28px -14px rgba(0,0,0,.16); }
+html[data-theme='dark'] .hanashiku-article .ha-figure-link { box-shadow: 0 1px 2px rgba(0,0,0,.22), 0 10px 24px -12px rgba(0,0,0,.45); }
+.hanashiku-article .ha-figure-link img { display: block; width: 100%; height: auto; margin: 0; border-radius: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .hanashiku-article .ha-figure-link img { transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+  .hanashiku-article .ha-figure-link:hover img { transform: scale(1.015); }
+}
+.hanashiku-article .ha-figure-portrait .ha-figure-link img { aspect-ratio: 9 / 16; object-fit: cover; object-position: top; }
+.hanashiku-article .ha-zoom-hint { position: absolute; right: 14px; bottom: 14px; padding: 5px 10px; border-radius: 999px; background: rgba(17,19,21,.84); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .04em; line-height: 1.2; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+.hanashiku-article .ha-figure-link:hover .ha-zoom-hint,
+.hanashiku-article .ha-figure-link:focus-visible .ha-zoom-hint { opacity: 1; }
+@media (hover: none), (pointer: coarse) {
+  .hanashiku-article .ha-zoom-hint { opacity: .88; }
+}
+.hanashiku-article .ha-figure figcaption { margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; text-align: left; }
+.hanashiku-article .ha-author-list { display: grid; gap: 14px; margin: 18px 0; }
+.hanashiku-article .ha-author { padding: 16px 18px; border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--surface); transition: border-color .2s ease, box-shadow .25s ease; }
+.hanashiku-article .ha-author:hover { border-color: var(--accent); box-shadow: 0 2px 6px rgba(0,0,0,.04), 0 10px 24px -14px rgba(0,0,0,.1); }
+html[data-theme='dark'] .hanashiku-article .ha-author:hover { box-shadow: 0 2px 8px rgba(0,0,0,.22), 0 12px 26px -14px rgba(0,0,0,.45); }
+.hanashiku-article .ha-author strong,
+.hanashiku-article .ha-author h3 { display: block; margin: 0 0 6px; color: var(--text); font-family: var(--font-display); font-size: 18px; font-weight: 700; line-height: 1.3; }
+.hanashiku-article .ha-author p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.7; }
+.hanashiku-article .ha-note { margin: 20px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--surface-2); color: var(--muted); font-size: 14px; line-height: 1.65; }
+.hanashiku-article .ha-note strong { color: var(--text); }
+.hanashiku-article .ha-note-privacy { margin-top: 14px; border-left-color: var(--muted); background: var(--surface-2); background: color-mix(in oklab, var(--muted) 7%, var(--surface)); font-size: 13.5px; }
+.hanashiku-article .ha-closing { margin: 2.4em 0 0; padding: clamp(20px, 3.5vw, 26px); border: 1px solid var(--line); border-top: 3px solid var(--accent); background: var(--surface); background: color-mix(in oklab, var(--accent) 3%, var(--surface)); }
+.hanashiku-article h2.ha-closing-title { margin: 0 0 10px; padding: 0; border: 0; color: var(--text); font-family: var(--font-display); font-size: clamp(1.3rem, 1rem + 1.1vw, 1.6rem); font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }
+.hanashiku-article .ha-closing p { margin: 0; color: var(--muted); font-size: .96em; line-height: 1.8; }
+.hanashiku-article .ha-video { margin: 22px 0 0; }
+.hanashiku-article .ha-video-box { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: #111; box-shadow: 0 2px 6px rgba(0,0,0,.06), 0 12px 28px -14px rgba(0,0,0,.18); }
+.hanashiku-article .ha-video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.hanashiku-article .ha-video-trigger { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #111; color: #fff; display: grid; place-items: center; overflow: hidden; }
+.hanashiku-article .ha-video-trigger img { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; object-fit: cover; filter: brightness(.78); }
+.hanashiku-article .ha-video-trigger::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(11,13,15,.62) 0%, rgba(11,13,15,.14) 55%, rgba(11,13,15,.22) 100%); pointer-events: none; }
+.hanashiku-article .ha-video-play { position: relative; z-index: 1; width: 64px; height: 64px; display: grid; place-items: center; border: 2px solid rgba(255,255,255,.85); border-radius: 50%; background: rgba(17,19,21,.76); color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: background .2s ease, border-color .2s ease; }
+.hanashiku-article .ha-video-trigger:hover .ha-video-play,
+.hanashiku-article .ha-video-trigger:focus-visible .ha-video-play { background: var(--accent); border-color: #fff; }
+.hanashiku-article .ha-video-pill { position: absolute; left: 16px; bottom: 14px; z-index: 1; padding: 5px 11px; border-radius: 999px; background: rgba(17,19,21,.84); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .04em; line-height: 1.25; }
+.hanashiku-article .ha-video-fallback { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; padding: 20px; background: rgba(17,19,21,.88); color: #fff; text-align: center; text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) {
+  .hanashiku-article .ha-video-trigger img { transition: transform .45s cubic-bezier(.22, 1, .36, 1), filter .25s ease; }
+  .hanashiku-article .ha-video-trigger:hover img { transform: scale(1.03); filter: brightness(.88); }
+  .hanashiku-article .ha-video-play { transition: transform .25s cubic-bezier(.22, 1, .36, 1), background .2s ease, border-color .2s ease; }
+  .hanashiku-article .ha-video-trigger:hover .ha-video-play { transform: scale(1.08); }
+}
+.hanashiku-article .ha-video figcaption { margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; text-align: left; }
+.hanashiku-article .ha-card-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin: 20px 0 0; }
+.hanashiku-article .ha-card { container-type: inline-size; display: flex; flex-direction: column; padding: 20px; border: 1px solid var(--line); border-top: 3px solid var(--line); background: var(--surface); transition: border-color .2s ease, box-shadow .25s ease; }
+.hanashiku-article .ha-card:hover { border-color: var(--accent); box-shadow: 0 2px 6px rgba(0,0,0,.04), 0 12px 28px -14px rgba(0,0,0,.1); }
+html[data-theme='dark'] .hanashiku-article .ha-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,.22), 0 14px 30px -14px rgba(0,0,0,.48); }
+.hanashiku-article .ha-card-num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin: 0 0 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--accent); font-family: var(--font-display); font-size: 15px; font-weight: 700; }
+.hanashiku-article .ha-card h3 { margin: 0 0 8px; color: var(--text); font-family: var(--font-display); font-size: 19px; font-weight: 700; line-height: 1.3; letter-spacing: -.015em; }
+.hanashiku-article .ha-card p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.75; }
+.hanashiku-article .ha-card > .ha-figure { margin: 16px 0; }
+.hanashiku-article .ha-card > .ha-info-list { margin: 10px 0 16px; gap: 10px; }
+.hanashiku-article .ha-badge { display: inline-flex; align-items: center; align-self: flex-start; margin-top: auto; padding: 3px 9px; border: 1px solid var(--line); border-radius: 3px; background: var(--surface-2); color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .06em; line-height: 1.4; }
+.hanashiku-article .ha-badge-jump { min-block-size: 32px; padding: 4px 11px; transition: border-color .2s ease, background .2s ease, color .2s ease; }
+.hanashiku-article .ha-badge-jump:hover,
+.hanashiku-article .ha-badge-jump:focus-visible { border-color: var(--accent); background: var(--accent); color: #fff; }
+html[data-theme='dark'] .hanashiku-article .ha-badge-jump:hover,
+html[data-theme='dark'] .hanashiku-article .ha-badge-jump:focus-visible { color: #111315; }
+.hanashiku-article .ha-card > p + .ha-badge { margin-top: 14px; }
+/* ---- Tabel perbandingan responsif (.ha-table) ---- */
+.hanashiku-article .ha-table-section { margin: 24px 0 0; }
+.hanashiku-article .ha-table-section h3 { margin: 0 0 12px; color: var(--text); font-family: var(--font-display); font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: -.015em; text-wrap: balance; }
+.hanashiku-article .ha-table-wrap { overflow: auto; max-inline-size: 100%; max-block-size: min(520px, 80vh); border: 1px solid var(--line); border-top: 3px solid var(--text); border-radius: 4px; background: var(--surface); container-name: ha-table; container-type: inline-size; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 20px -12px rgba(0,0,0,.08); }
+html[data-theme='dark'] .hanashiku-article .ha-table-wrap { box-shadow: 0 1px 2px rgba(0,0,0,.22), 0 10px 24px -12px rgba(0,0,0,.45); }
+.hanashiku-article .ha-table { display: table; width: 100%; margin: 0; overflow: visible; border-collapse: separate; border-spacing: 0; font-size: 14.5px; line-height: 1.65; }
+.hanashiku-article .ha-table caption { caption-side: bottom; padding: 10px 14px; border-top: 1px solid var(--line); background: var(--surface-2); color: var(--muted); font-size: 13px; line-height: 1.5; text-align: start; }
+.hanashiku-article .ha-table thead { position: sticky; inset-block-start: 0; z-index: 2; }
+.hanashiku-article .ha-table thead th { padding: 12px 14px; border: 0; border-bottom: 2px solid var(--text); background: var(--surface-2); color: var(--text); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-align: start; text-wrap: balance; }
+.hanashiku-article .ha-table tbody th,
+.hanashiku-article .ha-table tbody td { padding: 14px; border: 0; border-bottom: 1px solid var(--line); vertical-align: top; text-align: start; }
+.hanashiku-article .ha-table tbody tr:last-child th,
+.hanashiku-article .ha-table tbody tr:last-child td { border-bottom: 0; }
+.hanashiku-article .ha-table tbody th { position: sticky; inset-inline-start: 0; z-index: 1; background: var(--surface); color: var(--text); font-weight: 700; white-space: nowrap; }
+.hanashiku-article .ha-table tbody td { color: var(--muted); }
+.hanashiku-article .ha-table tbody tr.ha-row-highlight td,
+.hanashiku-article .ha-table tbody tr.ha-row-highlight th { background: var(--surface); background: color-mix(in oklab, var(--accent) 4%, var(--surface)); }
+.hanashiku-article .ha-table tbody tr.ha-row-highlight td { color: var(--text); }
+.hanashiku-article .ha-status-pill { display: inline-flex; align-items: center; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.35; letter-spacing: .02em; }
+.hanashiku-article .ha-status-warn { background: var(--surface-2); color: var(--text); }
+.hanashiku-article .ha-status-ok { border-color: var(--accent); border-color: color-mix(in oklab, var(--accent) 45%, var(--line)); background: var(--surface-2); background: color-mix(in oklab, var(--accent) 10%, var(--surface)); color: var(--accent); }
+.hanashiku-article .ha-steps { margin: 2.4em 0; padding: clamp(20px, 4vw, 28px); border: 1px solid var(--line); border-top: 3px solid var(--text); background: var(--surface-2); }
+.hanashiku-article .ha-step-list { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 20px 0 0; padding: 0; list-style: none; }
+.hanashiku-article .ha-step { position: relative; overflow: hidden; display: flex; align-items: flex-start; gap: 15px; padding: 18px 18px 18px 20px; border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--surface); transition: border-color .25s ease, box-shadow .3s ease; }
+.hanashiku-article .ha-step::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: var(--accent); opacity: .28; transform: scaleX(1); transform-origin: left; transition: opacity .25s ease; }
+.hanashiku-article .ha-step:hover { border-color: var(--accent); box-shadow: 0 10px 24px rgba(0,0,0,.06); }
+.hanashiku-article .ha-step:hover::before { opacity: 1; }
+html[data-theme='dark'] .hanashiku-article .ha-step:hover { box-shadow: 0 10px 26px rgba(0,0,0,.32); }
+.hanashiku-article .ha-step-key { flex: 0 0 42px; width: 42px; height: 42px; display: grid; place-items: center; background: var(--accent); color: #fff; font-family: var(--font-display); font-size: 20px; font-weight: 700; line-height: 1; transition: background .25s ease; }
+html[data-theme='dark'] .hanashiku-article .ha-step-key { color: #111315; }
+.hanashiku-article .ha-step:hover .ha-step-key { background: var(--accent-hover); }
+.hanashiku-article .ha-step-title { display: block; margin: 0 0 5px; color: var(--text); font-family: var(--font-display); font-size: 18px; font-weight: 700; line-height: 1.3; transition: color .25s ease; }
+.hanashiku-article .ha-step:hover .ha-step-title { color: var(--accent); }
+.hanashiku-article .ha-step p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+.hanashiku-article .ha-disclaimer { margin: 26px 0 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 1.75; }
+.hanashiku-article .ha-disclaimer strong { color: var(--text); }
+@media (prefers-reduced-motion: no-preference) {
+  .hanashiku-article .ha-step { transition: transform .3s cubic-bezier(.22, 1, .36, 1), border-color .25s ease, box-shadow .3s ease; }
+  .hanashiku-article .ha-step::before { transition: transform .65s cubic-bezier(.22, 1, .36, 1), opacity .25s ease; }
+  .hanashiku-article .ha-step:hover { transform: translateY(-3px); }
+  .hanashiku-article .ha-step-key { transition: transform .35s cubic-bezier(.22, 1, .36, 1), background .25s ease; }
+  .hanashiku-article .ha-step:hover .ha-step-key { transform: translateY(-1px) scale(1.06); }
+}
+@keyframes ha-scroll-reveal {
+  from { opacity: 0; translate: 0 20px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .hanashiku-article [data-ha-reveal]:not(.ha-hero) {
+      animation: ha-scroll-reveal auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% cover 20%;
+    }
+  }
+}
+.hanashiku-article .ha-reveal-pending { opacity: 0; transform: translateY(20px); transition: opacity .65s cubic-bezier(.22, 1, .36, 1) var(--ha-delay, 0ms), transform .65s cubic-bezier(.22, 1, .36, 1) var(--ha-delay, 0ms), border-color .25s ease, box-shadow .3s ease; }
+.hanashiku-article .ha-reveal-pending.is-visible { opacity: 1; transform: translateY(0); }
+.hanashiku-article .ha-step.ha-reveal-pending { transform: translateY(22px) scale(.985); }
+.hanashiku-article .ha-step.ha-reveal-pending::before { transform: scaleX(0); transition-delay: calc(var(--ha-delay, 0ms) + 120ms); }
+.hanashiku-article .ha-step.ha-reveal-pending .ha-step-key { transform: scale(.86); opacity: 0; transition: transform .5s cubic-bezier(.22, 1, .36, 1) calc(var(--ha-delay, 0ms) + 80ms), opacity .5s ease calc(var(--ha-delay, 0ms) + 80ms), background .25s ease; }
+.hanashiku-article .ha-step.ha-reveal-pending.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+.hanashiku-article .ha-step.ha-reveal-pending.is-visible::before { transform: scaleX(1); }
+.hanashiku-article .ha-step.ha-reveal-pending.is-visible .ha-step-key { transform: scale(1); opacity: 1; }
+/* ---- Native <dialog> lightbox untuk gambar artikel ---- */
+.ha-lightbox {
+  width: min(94vw, 1120px);
+  max-width: none;
+  max-height: 92dvh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 24px 60px rgba(0,0,0,.35);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: .24s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+.ha-lightbox:modal { overscroll-behavior: contain; }
+@media (prefers-reduced-motion: no-preference) {
+  .ha-lightbox { transform: scale(.96); }
+}
+.ha-lightbox[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.ha-lightbox[open]:not([data-closing]) {
+  opacity: 1;
+}
+@starting-style {
+  .ha-lightbox[open]:not([data-closing]) { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ha-lightbox[open]:not([data-closing]) { transform: scale(1); }
+  @starting-style {
+    .ha-lightbox[open]:not([data-closing]) { transform: scale(.96); }
+  }
+}
+.ha-lightbox::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(11, 13, 15, 0);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transition-property: background-color, display, overlay;
+  transition-duration: .24s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+.ha-lightbox[open]:not([data-closing])::backdrop {
+  background-color: rgba(11, 13, 15, .78);
+}
+@starting-style {
+  .ha-lightbox[open]:not([data-closing])::backdrop { background-color: rgba(11, 13, 15, 0); }
+}
+.ha-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.ha-lightbox-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+.ha-lightbox-close {
+  min-width: 36px;
+  min-height: 36px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1;
+  transition: border-color .2s ease, color .2s ease;
+}
+.ha-lightbox-close:hover { border-color: var(--accent); color: var(--accent); }
+.ha-lightbox-stage {
+  overflow: auto;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--surface-2);
+}
+.ha-lightbox-stage img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 70dvh;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.16);
+}
+.ha-lightbox-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+.ha-lightbox-caption { margin: 0; flex: 1 1 240px; line-height: 1.5; }
+.ha-lightbox-raw { color: var(--accent); font-weight: 700; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+.ha-lightbox-raw:hover { color: var(--accent-hover); }
+@container (min-width: 640px) {
+  .hanashiku-article .ha-event-list,
+  .hanashiku-article .ha-card-grid,
+  .hanashiku-article .ha-step-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hanashiku-article .ha-event:last-child:nth-child(odd),
+  .hanashiku-article .ha-card:last-child:nth-child(odd),
+  .hanashiku-article .ha-step:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .hanashiku-article .ha-event:last-child:nth-child(odd),
+  .hanashiku-article .ha-card:last-child:nth-child(odd) { border-top-color: var(--accent); }
+  .hanashiku-article .ha-event:last-child:nth-child(odd),
+  .hanashiku-article .ha-step:last-child:nth-child(odd) { background: var(--surface); background: color-mix(in oklab, var(--accent) 4%, var(--surface)); }
+  @supports (grid-template-rows: subgrid) {
+    .hanashiku-article .ha-card-grid-media .ha-card {
+      display: grid;
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+    .hanashiku-article .ha-card-grid-aligned .ha-card {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+    .hanashiku-article .ha-card-grid-media .ha-badge,
+    .hanashiku-article .ha-card-grid-aligned .ha-badge {
+      align-self: end;
+      justify-self: start;
+    }
+  }
+}
+@container (max-width: 420px) {
+  .hanashiku-article .ha-info-row { grid-template-columns: 1fr; gap: 2px; }
+  .hanashiku-article .ha-card .ha-info-row dt,
+  .hanashiku-article .ha-event .ha-info-row dt { color: var(--accent); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+}
+@container ha-table (max-width: 560px) {
+  .hanashiku-article .ha-table,
+  .hanashiku-article .ha-table thead,
+  .hanashiku-article .ha-table tbody,
+  .hanashiku-article .ha-table tr,
+  .hanashiku-article .ha-table th,
+  .hanashiku-article .ha-table td,
+  .hanashiku-article .ha-table caption { display: block; }
+  .hanashiku-article .ha-table thead { display: none; }
+  .hanashiku-article .ha-table tbody { padding: 12px; display: grid; gap: 12px; }
+  .hanashiku-article .ha-table tbody tr { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+  .hanashiku-article .ha-table tbody th { position: sticky; inset-block-start: 0; z-index: 2; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--surface-2); white-space: normal; }
+  .hanashiku-article .ha-table tbody td { padding: 11px 14px; border-bottom: 1px solid var(--line); }
+  .hanashiku-article .ha-table tbody td:last-child { border-bottom: 0; }
+  .hanashiku-article .ha-table tbody td:nth-child(2)::before { content: var(--ha-col-2, "") ": "; display: block; margin-bottom: 3px; color: var(--text); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .hanashiku-article .ha-table tbody td:nth-child(3)::before { content: var(--ha-col-3, "") ": "; display: block; margin-bottom: 3px; color: var(--text); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .hanashiku-article .ha-table tbody td:nth-child(4)::before { content: var(--ha-col-4, "") ": "; display: block; margin-bottom: 3px; color: var(--text); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .hanashiku-article .ha-table tbody td:nth-child(5)::before { content: var(--ha-col-5, "") ": "; display: block; margin-bottom: 3px; color: var(--text); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+}
+@media (max-width: 980px) {
+  .content-shell { grid-template-columns: minmax(0,1fr) 260px; gap: 26px; }
+  .primary-nav { gap: 14px; }
+  .primary-nav a { font-size: 11px; }
+  .header-search { display: none; }
+}
+@media (min-width: 761px) { .mobile-nav, .mobile-nav.is-open { display: none; } }
+@media (max-width: 760px) {
+  .container { width: min(calc(100% - 30px), var(--container)); }
+  .header-main { min-height: 68px; grid-template-columns: 1fr auto; }
+  .brand { font-size: 24px; gap: 8px; }
+  .brand-mark { width: 28px; height: 28px; }
+  .primary-nav { display: none; }
+  .header-actions { grid-column: 2; grid-row: 1; }
+  .menu-toggle { display: inline-flex; }
+  .content-shell { display: block; padding-top: 25px; }
+  .sidebar { margin-top: 42px; }
+  .post-card:first-child { grid-template-columns: 1fr; gap: 0; }
+  .post-card:first-child .post-card-body { padding-top: 13px; }
+  .post-card:first-child h2 { font-size: 24px; }
+  .post-grid { gap: 23px 15px; }
+  .post-card h2 { font-size: 17px; }
+  .post-snippet { display: none; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid > div:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  .site-intro { padding: 27px 0 18px; }
+  .post-grid { grid-template-columns: 1fr; }
+  .post-card:first-child { grid-column: auto; }
+  .post-card h2 { font-size: 20px; }
+  .post-card:first-child h2 { font-size: 24px; }
+  .post-snippet { display: block; }
+  .related-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 22px; }
+  .footer-grid > div:first-child { grid-column: auto; }
+  .footer-bottom { display: block; }
+  .post-body { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .post-thumb img { transition: none; }
+  .post-thumb:hover img { transform: none; }
+  .back-to-top { transform: none; transition: opacity .15s ease; }
+  .ha-lightbox,
+  .ha-lightbox::backdrop { transition-duration: .1s; }
+  .hanashiku-article .ha-reveal-pending,
+  .hanashiku-article .ha-step.ha-reveal-pending .ha-step-key { opacity: 1 !important; transform: none !important; transition: none; }
+  .hanashiku-article .ha-step.ha-reveal-pending::before { transform: scaleX(1) !important; }
+}
+@media print {
+  .site-header, .sidebar, .site-footer, .back-to-top, .share-row, .related-block, .comments-wrap, .blog-pager, .skip-link, .hanashiku-article .ha-instagram, .hanashiku-article .ha-video, .hanashiku-article .ha-zoom-hint, .ha-lightbox { display: none !important; }
+  .content-shell { display: block; padding: 0; }
+  body { background: #fff; color: #000; }
+  .hanashiku-article .ha-section ~ .ha-section,
+  .hanashiku-article .ha-closing { content-visibility: visible; }
+  .hanashiku-article [data-ha-reveal] { animation: none !important; opacity: 1 !important; translate: none !important; }
+  .hanashiku-article .ha-reveal-pending,
+  .hanashiku-article .ha-step.ha-reveal-pending .ha-step-key { opacity: 1 !important; transform: none !important; }
+  .hanashiku-article .ha-step.ha-reveal-pending::before { transform: scaleX(1) !important; }
+  .hanashiku-article .ha-table-wrap { overflow: visible; max-block-size: none; box-shadow: none; }
+  .hanashiku-article .ha-hero, .hanashiku-article .ha-event, .hanashiku-article .ha-card, .hanashiku-article .ha-steps, .hanashiku-article .ha-step, .hanashiku-article .ha-author, .hanashiku-article .ha-note, .hanashiku-article .ha-closing, .hanashiku-article .ha-table-wrap { background: #fff; border-color: #999; box-shadow: none; break-inside: avoid; }
+}
+  ]]></b:skin>
+</head>
+
+<body>
+  <a class='skip-link' href='#main-content'>Lewati ke konten</a>
+
+  <header class='site-header'>
+    <div class='container header-main'>
+      <a class='brand' expr:href='data:blog.homepageUrl'><svg aria-hidden='true' class='brand-mark' height='32' viewBox='0 0 64 64' width='32' xmlns='http://www.w3.org/2000/svg'><symbol id='hanashiku-mark' viewBox='0 0 64 64'><rect fill='var(--mark-bg, #171717)' height='60' rx='11' width='60' x='2' y='2'/><path d='M10.5 14h14.5v2.6c-2.3.3-3.5 1.1-3.5 3.4v10h10.5v-10c0-2.3-1.2-3.1-3.5-3.4V14H43v2.6c-2.3.3-3.5 1.1-3.5 3.4v24c0 2.3 1.2 3.1 3.5 3.4V50H28.5v-2.6c2.3-.3 3.5-1.1 3.5-3.4V33.4H21.5V44c0 2.3 1.2 3.1 3.5 3.4V50H10.5v-2.6c2.3-.3 3.5-1.1 3.5-3.4V20c0-2.3-1.2-3.1-3.5-3.4V14z' fill='var(--mark-fg, #f7f7f5)'/><circle cx='50' cy='45.8' fill='var(--mark-dot, #f26464)' r='4.5'/></symbol><use href='#hanashiku-mark'/></svg><span>HANASHIKU<span class='brand-dot'>.</span></span></a>
+      <nav aria-label='Navigasi utama' class='primary-nav'>
+        <a expr:href='data:blog.homepageUrl'>Home</a>
+        <a href='/search/label/Mental%20Health'>Mental Health</a>
+        <a href='/search/label/Manusia%20Terbang'>Manusia Terbang</a>
+        <a href='/search/label/Vibe%20Dev'>Vibe Dev</a>
+        <a href='/search/label/Ideas'>Ideas</a>
+      </nav>
+      <div class='header-actions'>
+        <form action='/search' class='search-form header-search' method='get' role='search'>
+          <input aria-label='Cari artikel' expr:value='data:blog.searchQuery' name='q' placeholder='Cari...' type='search'/>
+          <button aria-label='Cari' type='submit'><svg aria-hidden='true' class='icon' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.5-3.5'/></svg></button>
+        </form>
+        <button aria-label='Ganti tema' class='icon-button' id='theme-toggle' type='button'><svg aria-hidden='true' class='icon icon-moon' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/></svg><svg aria-hidden='true' class='icon icon-sun' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/></svg></button>
+        <button aria-controls='mobile-nav' aria-expanded='false' aria-label='Buka menu' class='menu-toggle' id='menu-toggle' type='button'><svg aria-hidden='true' class='icon icon-menu' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M4 7h16M4 12h16M4 17h16'/></svg><svg aria-hidden='true' class='icon icon-close' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M6 6l12 12M18 6L6 18'/></svg></button>
+      </div>
+    </div>
+    <nav aria-label='Navigasi mobile' class='container mobile-nav' id='mobile-nav'>
+      <form action='/search' class='search-form mobile-search' method='get' role='search'>
+        <input aria-label='Cari artikel' expr:value='data:blog.searchQuery' name='q' placeholder='Cari artikel...' type='search'/>
+        <button aria-label='Cari' type='submit'><svg aria-hidden='true' class='icon' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.5-3.5'/></svg></button>
+      </form>
+      <a expr:href='data:blog.homepageUrl'>Home</a>
+      <a href='/search/label/Mental%20Health'>Mental Health</a>
+      <a href='/search/label/Manusia%20Terbang'>Manusia Terbang</a>
+      <a href='/search/label/Vibe%20Dev'>Vibe Dev</a>
+      <a href='/search/label/Ideas'>Ideas</a>
+    </nav>
+    <div class='top-rule'><span></span></div>
+  </header>
+
+  <b:if cond='data:view.isMultipleItems or data:view.isError'>
+    <section class='site-intro'>
+      <div class='container'>
+        <b:if cond='data:view.isError'>
+          <div class='eyebrow'>404</div>
+          <h1>Halaman tidak ditemukan</h1>
+          <p>Halaman yang Anda cari mungkin telah dipindahkan atau tidak tersedia.</p>
+        <b:elseif cond='data:view.search.label'/>
+          <div class='eyebrow'>Topik</div>
+          <h1><data:view.search.label/></h1>
+          <p>Kumpulan tulisan dengan topik ini.</p>
+        <b:elseif cond='data:view.search.query'/>
+          <div class='eyebrow'>Pencarian</div>
+          <h1>Hasil pencarian</h1>
+          <p>Kata kunci: <data:view.search.query/></p>
+        <b:elseif cond='data:view.isArchive'/>
+          <div class='eyebrow'>Arsip</div>
+          <h1>Arsip tulisan</h1>
+          <p>Telusuri tulisan berdasarkan waktu terbit.</p>
+        <b:else/>
+          <div class='eyebrow'>Stories · Ideas · Perspectives</div>
+          <h1>Ruang untuk cerita dan perspektif.</h1>
+          <p>Sebuah ruang untuk berbagi cerita, menemukan gagasan, dan melihat kehidupan dari sudut pandang yang berbeda</p>
+        </b:if>
+      </div>
+    </section>
+  </b:if>
+
+  <div class='container content-shell'>
+    <main class='main-column' id='main-content' tabindex='-1'>
+      <b:if cond='data:view.isHomepage'>
+        <div class='section-heading'>
+          <h2>Latest Stories</h2>
+          <a href='/search'>Jelajahi semua →</a>
+        </div>
+      </b:if>
+
+      <b:section class='main' id='main' showaddelement='no'>
+        <b:widget id='Blog1' locked='true' title='Artikel' type='Blog' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+            <b:widget-setting name='showShareButtons'>false</b:widget-setting>
+            <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+            <b:widget-setting name='showAuthor'>true</b:widget-setting>
+            <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+            <b:widget-setting name='showLabels'>true</b:widget-setting>
+            <b:widget-setting name='showLocation'>false</b:widget-setting>
+            <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+            <b:widget-setting name='showInlineAds'>false</b:widget-setting>
+            <b:widget-setting name='postsPerAd'>1</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+            <b:include name='status-message'/>
+            <b:if cond='data:view.isPage'>
+              <b:loop values='data:posts' var='post'>
+                <article class='post-outer static-page'>
+                  <div class='post-header'>
+                    <h1 class='post-title'><data:post.title/></h1>
+                  </div>
+                  <div class='post-body'>
+                    <data:post.body/>
+                  </div>
+                </article>
+              </b:loop>
+            <b:elseif cond='data:view.isPost'/>
+              <b:loop values='data:posts' var='post'>
+                <article class='post-outer' itemscope='itemscope' itemtype='https://schema.org/BlogPosting'>
+                  <meta expr:content='data:post.url' itemprop='mainEntityOfPage'/>
+                  <b:if cond='data:post.lastUpdated'>
+                    <meta expr:content='data:post.lastUpdated.iso8601' itemprop='dateModified'/>
+                  </b:if>
+                  <b:if cond='data:post.featuredImage'>
+                    <meta expr:content='data:post.featuredImage' itemprop='image'/>
+                  </b:if>
+                  <span itemprop='publisher' itemscope='itemscope' itemtype='https://schema.org/Organization'><meta expr:content='data:blog.title' itemprop='name'/><meta content='https://www.hanashiku.com' itemprop='url'/></span>
+                  <div class='post-header'>
+                    <b:if cond='data:post.labels'>
+                      <a class='post-label' expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a>
+                    </b:if>
+                    <h1 class='post-title' itemprop='headline'><data:post.title/></h1>
+                    <div class='post-meta'>
+                      <span itemprop='author' itemscope='itemscope' itemtype='https://schema.org/Person'><span itemprop='name'><data:post.author.name/></span></span>
+                      <time expr:datetime='data:post.date.iso8601' itemprop='datePublished'><data:post.date/></time>
+                      <span class='reading-time'>Estimasi membaca</span>
+                    </div>
+                  </div>
+                  <div class='post-body' id='article-content' itemprop='articleBody'>
+                    <data:post.body/>
+                  </div>
+                  <div class='post-footer'>
+                    <b:if cond='data:post.labels'>
+                      <div class='post-labels'>
+                        <b:loop values='data:post.labels' var='label'>
+                          <a expr:href='data:label.url'><data:label.name/></a>
+                        </b:loop>
+                      </div>
+                    </b:if>
+                    <div class='share-row' expr:data-title='data:post.title' expr:data-url='data:post.url'>
+                      <a data-share='facebook' expr:href='&quot;https://www.facebook.com/sharer/sharer.php?u=&quot; + data:post.url' rel='noopener noreferrer' target='_blank'>Facebook</a>
+                      <a data-share='twitter' expr:href='&quot;https://twitter.com/intent/tweet?url=&quot; + data:post.url' rel='noopener noreferrer' target='_blank'>X / Twitter</a>
+                      <a data-share='whatsapp' expr:href='&quot;https://api.whatsapp.com/send?text=&quot; + data:post.url' rel='noopener noreferrer' target='_blank'>WhatsApp</a>
+                    </div>
+                    <div class='author-box'>
+                      <div aria-hidden='true' class='author-avatar' expr:data-name='data:post.author.name'>H</div>
+                      <div><h3><data:post.author.name/></h3><p>Penulis di Hanashiku — berbagi cerita, ide, dan perspektif tentang kehidupan.</p></div>
+                    </div>
+                    <div class='related-block' expr:data-url='data:post.url' hidden='hidden' id='related-posts'>
+                      <b:if cond='data:post.labels'>
+                        <span hidden='hidden' id='related-label'><data:post.labels.first.name/></span>
+                      </b:if>
+                      <h2>Explore More</h2>
+                      <div class='related-grid'></div>
+                    </div>
+                  </div>
+                  <b:if cond='data:post.allowComments'>
+                    <div class='comments-wrap'>
+                      <b:include data='post' name='comments'/>
+                    </div>
+                  </b:if>
+                </article>
+              </b:loop>
+            <b:else/>
+              <b:if cond='data:posts'>
+                <div class='post-grid'>
+                  <b:loop index='i' values='data:posts' var='post'>
+                    <article class='post-card'>
+                      <a aria-hidden='true' class='post-thumb' expr:href='data:post.url' tabindex='-1'>
+                        <b:if cond='data:post.featuredImage'>
+                          <b:if cond='data:i == 0'>
+                            <img alt='' decoding='async' expr:src='resizeImage(data:post.featuredImage, 960, &quot;16:10&quot;)' fetchpriority='high'/>
+                          <b:else/>
+                            <img alt='' decoding='async' expr:src='resizeImage(data:post.featuredImage, 600, &quot;16:10&quot;)' loading='lazy'/>
+                          </b:if>
+                        <b:else/>
+                          <span class='thumb-placeholder'>HANASHIKU</span>
+                        </b:if>
+                      </a>
+                      <div class='post-card-body'>
+                        <b:if cond='data:post.labels'>
+                          <a class='post-label' expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a>
+                        </b:if>
+                        <h2><a expr:href='data:post.url'><data:post.title/></a></h2>
+                        <div class='post-meta'><span><data:post.author.name/></span><time expr:datetime='data:post.date.iso8601'><data:post.date/></time></div>
+                        <p class='post-snippet'><data:post.snippet/></p>
+                        <a class='read-more' expr:href='data:post.url'>Lanjut Baca</a>
+                      </div>
+                    </article>
+                  </b:loop>
+                </div>
+              <b:elseif cond='not data:view.isError'/>
+                <div class='status-msg-wrap'>
+                  <p>Belum ada tulisan yang ditemukan di halaman ini.</p>
+                </div>
+              </b:if>
+            </b:if>
+            <b:include name='nextprev'/>
+          </b:includable>
+          <b:includable id='nextprev'>
+            <b:if cond='data:newerPageUrl or data:olderPageUrl'>
+              <nav aria-label='Navigasi halaman' class='blog-pager'>
+                <b:if cond='data:newerPageUrl'><a class='pager-newer' expr:href='data:newerPageUrl' rel='prev'>← Lebih baru</a></b:if>
+                <b:if cond='data:olderPageUrl'><a class='pager-older' expr:href='data:olderPageUrl' rel='next'>Artikel lebih lama →</a></b:if>
+              </nav>
+            </b:if>
+          </b:includable>
+          <b:includable id='status-message'>
+            <b:if cond='data:navMessage or data:view.isError'>
+              <div class='status-msg-wrap'>
+                <b:if cond='data:navMessage'><data:navMessage/></b:if>
+                <b:if cond='data:view.isError'>
+                  <p><a expr:href='data:blog.homepageUrl'>← Kembali ke beranda</a></p>
+                </b:if>
+              </div>
+            </b:if>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </main>
+
+    <aside class='sidebar' aria-label='Sidebar'>
+      <b:section class='sidebar-widgets' id='sidebar' showaddelement='yes'>
+        <b:widget id='HTML1' locked='false' title='Search Hanashiku' type='HTML' version='2' visible='true'>
+          <b:widget-settings><b:widget-setting name='content'><![CDATA[<form action="/search" class="search-form" method="get" role="search"><input name="q" type="search" placeholder="Cari artikel..." aria-label="Cari artikel"><button type="submit" aria-label="Cari"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></form>]]></b:widget-setting></b:widget-settings>
+          <b:includable id='main'><b:if cond='data:title != &quot;&quot;'><h3><data:title/></h3></b:if><div class='widget-content'><data:content/></div></b:includable>
+        </b:widget>
+        <b:widget id='PopularPosts1' locked='false' title='Popular Stories' type='PopularPosts' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='numItemsToShow'>5</b:widget-setting>
+            <b:widget-setting name='showThumbnails'>true</b:widget-setting>
+            <b:widget-setting name='showSnippets'>false</b:widget-setting>
+            <b:widget-setting name='timeRange'>ALL_TIME</b:widget-setting>
+          </b:widget-settings>
+        </b:widget>
+        <b:widget id='Label1' locked='false' title='Explore Topics' type='Label' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
+            <b:widget-setting name='display'>LIST</b:widget-setting>
+            <b:widget-setting name='showType'>ALL</b:widget-setting>
+            <b:widget-setting name='showFreqNumbers'>false</b:widget-setting>
+          </b:widget-settings>
+        </b:widget>
+      </b:section>
+    </aside>
+  </div>
+
+  <footer class='site-footer'>
+    <div class='container'>
+      <div class='footer-grid'>
+        <div>
+          <a class='footer-brand' expr:href='data:blog.homepageUrl'><svg aria-hidden='true' class='brand-mark brand-mark-footer' height='28' viewBox='0 0 64 64' width='28' xmlns='http://www.w3.org/2000/svg'><use href='#hanashiku-mark'/></svg><span>HANASHIKU<span class='brand-dot'>.</span></span></a>
+          <p class='footer-desc'>Stories, ideas, and perspectives about life. Sebuah ruang untuk berbagi cerita, menemukan gagasan, dan melihat kehidupan dari sudut pandang yang berbeda.</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <div class='footer-links'>
+		    <a expr:href='data:blog.homepageUrl'>Home</a>
+            <a href='/search/label/Mental%20Health'>Mental Health</a>
+            <a href='/search/label/Manusia%20Terbang'>Manusia Terbang</a>
+            <a href='/search/label/Vibe%20Dev'>Vibe Dev</a>
+            <a href='/search/label/Ideas'>Ideas</a>
+			<a href='/p/kurasi.html'>Kurasi</a>
+          </div>
+        </div>
+        <div>
+          <h3>Information</h3>
+          <div class='footer-links'>
+            <a href='/p/about.html'>About</a>
+            <a href='/p/contact.html'>Contact</a>
+            <a href='/p/disclaimer.html'>Disclaimer</a>
+			<a href='/p/privacy.html'>Privacy Policy</a>
+            <a href='https://github.com/masnaw/manusia-terbang' rel='noopener noreferrer' target='_blank'>Github</a>
+			<a href='https://github.com/masnaw/hanashiku' rel='noopener noreferrer' target='_blank'>Theme</a>
+          </div>
+        </div>
+      </div>
+      <div class='footer-bottom'>
+        <span>© <span id='current-year'>2026</span> <a href='https://www.hanashiku.com'>Hanashiku.com</a>. All rights reserved.</span>
+        <span>Stories · Ideas · Perspectives</span>
+      </div>
+    </div>
+  </footer>
+
+  <button aria-label='Kembali ke atas' class='back-to-top' id='back-to-top' type='button'><svg aria-hidden='true' class='icon' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M12 19V5M5 12l7-7 7 7'/></svg></button>
+
+  <script type='text/javascript'>
+  //<![CDATA[
+  (function () {
+    var root = document.documentElement;
+    var themeButton = document.getElementById('theme-toggle');
+    var themeMeta = document.getElementById('meta-theme-color');
+    var menuButton = document.getElementById('menu-toggle');
+    var mobileNav = document.getElementById('mobile-nav');
+    var siteHeader = document.querySelector('.site-header');
+    var topRuleBar = document.querySelector('.top-rule span');
+    var backTop = document.getElementById('back-to-top');
+    var article = document.getElementById('article-content');
+
+    /* ---- Tema ---- */
+    function applyTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      if (themeMeta) {
+        themeMeta.setAttribute('content', theme === 'dark' ? '#111315' : '#f7f7f5');
+      }
+      if (themeButton) {
+        themeButton.setAttribute('aria-label', theme === 'dark' ? 'Aktifkan light mode' : 'Aktifkan dark mode');
+      }
+    }
+    var initialTheme = root.getAttribute('data-theme');
+    if (initialTheme !== 'dark' && initialTheme !== 'light') {
+      initialTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    applyTheme(initialTheme);
+    if (themeButton) {
+      themeButton.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem('hanashiku-theme', next); } catch (e) {}
+      });
+    }
+
+    /* ---- Menu mobile ---- */
+    function setMenu(open) {
+      if (!menuButton || !mobileNav) return;
+      mobileNav.classList.toggle('is-open', open);
+      menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuButton.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+    }
+    if (menuButton && mobileNav) {
+      menuButton.addEventListener('click', function () {
+        setMenu(!mobileNav.classList.contains('is-open'));
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && mobileNav.classList.contains('is-open')) {
+          setMenu(false);
+          menuButton.focus();
+        }
+      });
+      document.addEventListener('click', function (e) {
+        if (mobileNav.classList.contains('is-open') && siteHeader && !siteHeader.contains(e.target)) {
+          setMenu(false);
+        }
+      });
+    }
+
+    /* ---- Penanda menu aktif ---- */
+    function normPath(p) {
+      try { p = decodeURIComponent(p); } catch (e) {}
+      return p.replace(/\/+$/, '') || '/';
+    }
+    var here = normPath(location.pathname);
+    document.querySelectorAll('.primary-nav a, .mobile-nav a').forEach(function (a) {
+      if (a.host === location.host && !a.hash && normPath(a.pathname) === here) {
+        a.classList.add('is-active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+
+    var year = document.getElementById('current-year');
+    if (year) year.textContent = new Date().getFullYear();
+
+    /* ---- Progress scroll (fallback) + back to top ---- */
+    var hasScrollTimeline = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'));
+    function onScroll() {
+      if (topRuleBar && !hasScrollTimeline) {
+        var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        var ratio = maxScroll > 0 ? Math.max(0, Math.min(1, window.scrollY / maxScroll)) : 0;
+        var scale = 0.086 + ratio * (1 - 0.086);
+        topRuleBar.style.transform = 'scaleX(' + scale.toFixed(4) + ')';
+      }
+      if (backTop) backTop.classList.toggle('visible', window.scrollY > 450);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    onScroll();
+    if (backTop) backTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ---- Halaman artikel ---- */
+    if (article) {
+      // Daftar isi (minimal dua heading berisi teks)
+      var items = [];
+      article.querySelectorAll('h2, h3').forEach(function (heading, index) {
+        var text = (heading.textContent || '').trim();
+        if (!text) return;
+        if (!heading.id) heading.id = 'hanashiku-heading-' + (index + 1);
+        items.push({ el: heading, text: text });
+      });
+      if (items.length >= 2) {
+        var box = document.createElement('details');
+        box.className = 'toc-box';
+        box.open = true;
+        var summary = document.createElement('summary');
+        summary.textContent = 'Daftar Isi';
+        box.appendChild(summary);
+
+        var mainList = null;
+        var currentMainItem = null;
+        var currentSubList = null;
+        var orphanList = null;
+
+        items.forEach(function (item) {
+          var isSub = item.el.tagName.toLowerCase() === 'h3';
+          var li = document.createElement('li');
+          var link = document.createElement('a');
+          link.href = '#' + item.el.id;
+          link.textContent = item.text;
+          li.appendChild(link);
+
+          if (isSub) {
+            if (currentMainItem) {
+              if (!currentSubList) {
+                currentSubList = document.createElement('ul');
+                currentMainItem.appendChild(currentSubList);
+              }
+              currentSubList.appendChild(li);
+            } else {
+              if (!orphanList) {
+                orphanList = document.createElement('ul');
+                box.appendChild(orphanList);
+              }
+              orphanList.appendChild(li);
+            }
+          } else {
+            if (!mainList) {
+              mainList = document.createElement('ol');
+              box.appendChild(mainList);
+            }
+            mainList.appendChild(li);
+            currentMainItem = li;
+            currentSubList = null;
+          }
+        });
+
+        article.parentNode.insertBefore(box, article);
+      }
+
+      // Estimasi waktu baca
+      var words = ((article.innerText || article.textContent || '')).trim().split(/\s+/).filter(Boolean).length;
+      var time = document.querySelector('.reading-time');
+      if (time) time.textContent = Math.max(1, Math.ceil(words / 200)) + ' menit membaca';
+
+      // Gambar di dalam artikel: lazy-load kecuali yang pertama
+      article.querySelectorAll('img').forEach(function (img, i) {
+        if (i > 0 && !img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
+      });
+    }
+
+    /* ---- Tombol share dengan URL & judul ter-encode ---- */
+    document.querySelectorAll('.share-row[data-url]').forEach(function (row) {
+      var shareUrl = row.getAttribute('data-url') || location.href;
+      var shareTitle = row.getAttribute('data-title') || document.title;
+      var encUrl = encodeURIComponent(shareUrl);
+      var encTitle = encodeURIComponent(shareTitle);
+      row.querySelectorAll('a[data-share]').forEach(function (link) {
+        var net = link.getAttribute('data-share');
+        if (net === 'facebook') {
+          link.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encUrl;
+        } else if (net === 'twitter') {
+          link.href = 'https://twitter.com/intent/tweet?text=' + encTitle + '&url=' + encUrl;
+        } else if (net === 'whatsapp') {
+          link.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(shareTitle + ' ' + shareUrl);
+        }
+      });
+    });
+
+    /* ---- Inisial penulis ---- */
+    document.querySelectorAll('.author-avatar[data-name]').forEach(function (el) {
+      var name = (el.getAttribute('data-name') || '').trim();
+      if (name) el.textContent = name.charAt(0).toUpperCase();
+    });
+
+    /* ---- Related posts (dari feed label yang sama) ---- */
+    var related = document.getElementById('related-posts');
+    if (related && window.fetch) {
+      var labelEl = document.getElementById('related-label');
+      var label = labelEl ? labelEl.textContent.trim() : '';
+      var grid = related.querySelector('.related-grid');
+      var currentPath = '';
+      try { currentPath = new URL(related.getAttribute('data-url'), location.href).pathname; } catch (e) {}
+      var feedUrl = '/feeds/posts/default' + (label ? '/-/' + encodeURIComponent(label) : '') + '?alt=json&max-results=8';
+      fetch(feedUrl)
+        .then(function (res) { return res.ok ? res.json() : Promise.reject(); })
+        .then(function (data) {
+          var entries = (data.feed && data.feed.entry) || [];
+          var shown = 0;
+          entries.forEach(function (entry) {
+            if (shown >= 4) return;
+            var href = '';
+            (entry.link || []).forEach(function (l) { if (l.rel === 'alternate') href = l.href; });
+            if (!href) return;
+            var path = '';
+            try { path = new URL(href, location.href).pathname; } catch (e) { return; }
+            if (!path || path === currentPath) return;
+
+            var a = document.createElement('a');
+            a.className = 'related-item';
+            a.href = path;
+
+            var box = document.createElement('span');
+            box.className = 'thumb';
+            var thumb = entry['media$thumbnail'] && entry['media$thumbnail'].url;
+            if (thumb) {
+              var img = document.createElement('img');
+              img.alt = '';
+              img.loading = 'lazy';
+              img.decoding = 'async';
+              img.src = thumb
+                .replace(/\/s\d+(-[^/]+)?\//, '/w480-h300-c/')
+                .replace(/\/w\d+-h\d+(-[^/]+)?\//, '/w480-h300-c/')
+                .replace(/=[sw]\d+(-[^&]+)?$/, '=w480-h300-c');
+              box.appendChild(img);
+            } else {
+              var ph = document.createElement('span');
+              ph.className = 'thumb-placeholder';
+              ph.textContent = 'HANASHIKU';
+              box.appendChild(ph);
+            }
+            a.appendChild(box);
+
+            var title = document.createElement('span');
+            title.className = 'title';
+            title.textContent = (entry.title && entry.title.$t) || path;
+            a.appendChild(title);
+            grid.appendChild(a);
+            shown++;
+          });
+          if (shown) related.hidden = false;
+        })
+        .catch(function () {});
+    }
+
+    /* ---- Animasi typewriter (intro & deskripsi footer) ---- */
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function initTypewriter(el, speed, deferOnView) {
+      if (!el || reduceMotion) return;
+      var fullText = (el.textContent || '').trim();
+      if (!fullText) return;
+      var started = false;
+      var run = function () {
+        if (started) return;
+        started = true;
+        var h = el.offsetHeight;
+        if (h > 0) el.style.minHeight = h + 'px';
+        el.setAttribute('aria-label', fullText);
+        el.textContent = '';
+        var idx = 0;
+        function step() {
+          if (idx < fullText.length) {
+            el.textContent += fullText.charAt(idx);
+            idx++;
+            setTimeout(step, speed);
+          }
+        }
+        step();
+      };
+      if (deferOnView && 'IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              obs.disconnect();
+              run();
+            }
+          });
+        }, { threshold: 0.2 });
+        obs.observe(el);
+      } else {
+        run();
+      }
+    }
+    initTypewriter(document.querySelector('.site-intro p'), 30, false);
+    initTypewriter(document.querySelector('.footer-desc'), 50, true);
+
+    /* ---- Animasi reveal halus untuk komponen .hanashiku-article (fallback saat view() belum didukung) ---- */
+    var revealTargets = document.querySelectorAll('.hanashiku-article [data-ha-reveal]');
+    var hasViewTimeline = !!(window.CSS && CSS.supports && CSS.supports('(animation-timeline: view()) and (animation-range: entry)'));
+    if (revealTargets.length && !reduceMotion && !hasViewTimeline && 'IntersectionObserver' in window) {
+      var revealObs = new IntersectionObserver(function (entries, obs) {
+        var batchIndex = 0;
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var target = entry.target;
+          var isStaggered = target.classList.contains('ha-step') || target.classList.contains('ha-card');
+          var delay = isStaggered ? Math.min(batchIndex * 85, 510) : 0;
+          if (isStaggered) batchIndex++;
+          if (delay > 0) target.style.setProperty('--ha-delay', delay + 'ms');
+          target.classList.add('is-visible');
+          obs.unobserve(target);
+          setTimeout(function () {
+            target.classList.remove('ha-reveal-pending', 'is-visible');
+            target.style.removeProperty('--ha-delay');
+          }, delay + 820);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -28px 0px' });
+      revealTargets.forEach(function (el) {
+        if (el.classList.contains('ha-hero')) return;
+        el.classList.add('ha-reveal-pending');
+        revealObs.observe(el);
+      });
+    }
+
+    /* ---- Native <dialog> lightbox untuk gambar .hanashiku-article ---- */
+    var figureLinks = document.querySelectorAll('.hanashiku-article .ha-figure-link');
+    if (figureLinks.length && typeof HTMLDialogElement === 'function' && !document.querySelector('dialog.ha-lightbox')) {
+      var lightbox = document.createElement('dialog');
+      lightbox.className = 'ha-lightbox';
+      lightbox.setAttribute('closedby', 'any');
+      lightbox.setAttribute('aria-labelledby', 'ha-lightbox-title');
+
+      var bar = document.createElement('div');
+      bar.className = 'ha-lightbox-bar';
+      var lbTitle = document.createElement('h1');
+      lbTitle.id = 'ha-lightbox-title';
+      lbTitle.className = 'ha-lightbox-title';
+      lbTitle.textContent = 'Pratinjau Gambar';
+      var closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.autofocus = true;
+      closeBtn.className = 'ha-lightbox-close';
+      closeBtn.setAttribute('aria-label', 'Tutup pratinjau gambar');
+      closeBtn.textContent = '\u00d7';
+      bar.appendChild(lbTitle);
+      bar.appendChild(closeBtn);
+
+      var stage = document.createElement('div');
+      stage.className = 'ha-lightbox-stage';
+      var lbImg = document.createElement('img');
+      lbImg.alt = '';
+      lbImg.decoding = 'async';
+      stage.appendChild(lbImg);
+
+      var foot = document.createElement('div');
+      foot.className = 'ha-lightbox-foot';
+      var lbCaption = document.createElement('p');
+      lbCaption.className = 'ha-lightbox-caption';
+      var lbRaw = document.createElement('a');
+      lbRaw.className = 'ha-lightbox-raw';
+      lbRaw.target = '_blank';
+      lbRaw.rel = 'noopener noreferrer';
+      lbRaw.textContent = 'Buka ukuran asli \u2197';
+      foot.appendChild(lbCaption);
+      foot.appendChild(lbRaw);
+
+      lightbox.appendChild(bar);
+      lightbox.appendChild(stage);
+      lightbox.appendChild(foot);
+      document.body.appendChild(lightbox);
+
+      var supportsDisplayTransition;
+      function canTransitionDisplay() {
+        if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+        if (!(window.CSS && CSS.supports && CSS.supports('transition-behavior', 'allow-discrete')) || !document.body) {
+          return false;
+        }
+        var probe = document.createElement('div');
+        probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+        document.body.appendChild(probe);
+        getComputedStyle(probe).display;
+        probe.style.display = 'none';
+        supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+        probe.remove();
+        return supportsDisplayTransition;
+      }
+      function supportsTopLayerExit() {
+        return !!(window.CSS && CSS.supports && CSS.supports('overlay', 'auto') && canTransitionDisplay());
+      }
+      function closeLightbox() {
+        if (!lightbox.open) return;
+        if (!supportsTopLayerExit()) {
+          if (lightbox.hasAttribute('data-closing')) return;
+          lightbox.setAttribute('data-closing', '');
+          var anims = lightbox.getAnimations ? lightbox.getAnimations({ subtree: true }) : [];
+          if (anims.length) {
+            Promise.race([
+              Promise.allSettled(anims.map(function (a) { return a.finished; })),
+              new Promise(function (resolve) { setTimeout(resolve, 400); })
+            ]).then(function () {
+              if (!lightbox.hasAttribute('data-closing')) return;
+              lightbox.removeAttribute('data-closing');
+              if (lightbox.open) lightbox.close();
+            });
+            return;
+          }
+          lightbox.removeAttribute('data-closing');
+        }
+        lightbox.close();
+      }
+
+      closeBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeLightbox();
+      });
+      lightbox.addEventListener('cancel', function (e) {
+        if (!supportsTopLayerExit()) {
+          e.preventDefault();
+          closeLightbox();
+        }
+      });
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        var pressedOutside = false;
+        var isOutside = function (e) {
+          var r = lightbox.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        lightbox.addEventListener('pointerdown', function (e) {
+          pressedOutside = e.target === lightbox && isOutside(e);
+        });
+        lightbox.addEventListener('click', function (e) {
+          if (pressedOutside && e.target === lightbox && isOutside(e)) {
+            e.preventDefault();
+            e.stopPropagation();
+            closeLightbox();
+          }
+          pressedOutside = false;
+        });
+      }
+
+      /* Tangkap klik di fase capture pada window agar Lightbox bawaan Blogger tidak ikut terbuka bertumpuk */
+      window.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        var target = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+        var link = target && target.closest ? target.closest('.hanashiku-article .ha-figure-link') : null;
+        if (!link) return;
+        var img = link.querySelector('img');
+        if (!img) return;
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        if (lightbox.open) return;
+        var figure = link.closest('figure');
+        var figcap = figure ? figure.querySelector('figcaption') : null;
+        var card = link.closest('article');
+        var heading = card ? card.querySelector('h3') : null;
+        lbTitle.textContent = heading ? heading.textContent.trim() : 'Pratinjau Gambar';
+        lbImg.src = link.href;
+        lbImg.alt = img.alt || '';
+        lbCaption.textContent = figcap ? figcap.textContent.trim() : (img.alt || '');
+        lbRaw.href = link.href;
+        lightbox.removeAttribute('data-closing');
+        lightbox.showModal();
+      }, true);
+    }
+
+    /* ---- Privacy-preserving YouTube facade & timestamp jump (.ha-video-box) ---- */
+    function mountYoutubeEmbed(box, startSec) {
+      if (!box) return;
+      var id = (box.getAttribute('data-video-id') || '').trim();
+      if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      var sec = parseInt(startSec, 10);
+      if (isNaN(sec) || sec < 0) {
+        sec = parseInt(box.getAttribute('data-video-start') || '0', 10) || 0;
+      }
+      var title = box.getAttribute('data-video-title') || 'Video YouTube';
+      var params = 'autoplay=1&rel=0' + (sec > 0 ? '&start=' + sec : '');
+      var iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?' + params;
+      iframe.title = title;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      box.textContent = '';
+      box.appendChild(iframe);
+    }
+    document.querySelectorAll('.hanashiku-article .ha-video-box[data-video-id]').forEach(function (box) {
+      var trigger = box.querySelector('.ha-video-trigger');
+      if (!trigger) return;
+      trigger.addEventListener('click', function () {
+        mountYoutubeEmbed(box);
+      });
+    });
+    document.querySelectorAll('.hanashiku-article [data-video-jump]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = btn.getAttribute('data-video-jump');
+        var box = targetId ? document.getElementById(targetId) : null;
+        if (!box) return;
+        box.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+        mountYoutubeEmbed(box, btn.getAttribute('data-start'));
+      });
+    });
+
+    /* ---- Privacy-preserving click-to-load Instagram facade (.ha-instagram) ---- */
+    var igScriptRequested = false;
+    function loadInstagramEmbed(container, permalink, triggerBtn) {
+      if (!/^https:\/\/(www\.)?instagram\.com\/(p|reel|tv)\/[A-Za-z0-9_-]+\/?$/.test(permalink)) return;
+      if (triggerBtn) {
+        triggerBtn.disabled = true;
+        triggerBtn.textContent = 'Memuat pratinjau...';
+      }
+      container.setAttribute('aria-busy', 'true');
+      var bq = document.createElement('blockquote');
+      bq.className = 'instagram-media';
+      bq.setAttribute('data-instgrm-permalink', permalink);
+      bq.setAttribute('data-instgrm-version', '14');
+      var fallbackLink = document.createElement('a');
+      fallbackLink.href = permalink;
+      fallbackLink.target = '_blank';
+      fallbackLink.rel = 'noopener noreferrer';
+      fallbackLink.textContent = 'Lihat unggahan di Instagram';
+      bq.appendChild(fallbackLink);
+      container.textContent = '';
+      container.appendChild(bq);
+
+      var processEmbeds = function () {
+        container.removeAttribute('aria-busy');
+        if (window.instgrm && window.instgrm.Embeds && window.instgrm.Embeds.process) {
+          window.instgrm.Embeds.process();
+        }
+      };
+      if (window.instgrm && window.instgrm.Embeds) {
+        processEmbeds();
+        return;
+      }
+      if (!igScriptRequested) {
+        igScriptRequested = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.instagram.com/embed.js';
+        s.onload = processEmbeds;
+        s.onerror = function () {
+          container.removeAttribute('aria-busy');
+        };
+        document.body.appendChild(s);
+      } else {
+        setTimeout(processEmbeds, 500);
+      }
+    }
+    document.querySelectorAll('.hanashiku-article .ha-instagram-inner[data-ig-permalink]').forEach(function (container) {
+      var btn = container.querySelector('.ha-ig-load');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        loadInstagramEmbed(container, (container.getAttribute('data-ig-permalink') || '').trim(), btn);
+      });
+    });
+  })();
+  //]]>
+  </script>
+</body>
+</html>
